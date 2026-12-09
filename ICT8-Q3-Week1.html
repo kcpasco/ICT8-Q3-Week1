@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navigating Figma &amp; Basic Design Principles — ICT 8</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            surface: {
+              page: '#EEF2F5',
+              card: '#FFFFFF',
+              subtle: '#F4F7F9'
+            },
+            ink: {
+              primary: '#1E293B',
+              secondary: '#475569',
+              muted: '#64748B'
+            },
+            brand: {
+              teal: '#1B5E73',
+              tealDark: '#124656',
+              tealSoft: '#E6F1F5',
+              amber: '#D97706',
+              amberSoft: '#FEF3C7',
+              coral: '#E11D48',
+              coralSoft: '#FFE4E6',
+              emerald: '#0F766E',
+              emeraldSoft: '#CCFBF1'
+            },
+            figma: {
+              canvas: '#1E1E1E',
+              panel: '#2C2C2C',
+              rail: '#252525',
+              border: '#383838',
+              hover: '#363636',
+              active: '#0D99FF',
+              text: '#F3F4F6',
+              muted: '#9CA3AF'
+            }
+          },
+          boxShadow: {
+            sheet: '0 4px 18px -4px rgba(18, 70, 86, 0.08), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
+            card: '0 10px 26px -8px rgba(18, 70, 86, 0.12)',
+            figmaDock: '0 10px 28px rgba(0, 0, 0, 0.55)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle cool off-white dot-grid background inspired by image_c46fd8.jpg */
+    body {
+      background-color: #EEF2F5;
+      background-image: radial-gradient(#CBD5E1 1.15px, transparent 1.15px);
+      background-size: 16px 16px;
+      color: #1E293B;
+    }
+
+    .sample-zone-highlight {
+      outline: 2px solid #D97706;
+      outline-offset: 2px;
+    }
+
+    .sample-zone-dim {
+      opacity: 0.42;
+      transition: opacity 0.2s ease;
+    }
+
+    .figma-hot-selected {
+      outline: 2px solid #0D99FF !important;
+      outline-offset: 1px;
+      box-shadow: 0 0 0 3px rgba(13, 153, 255, 0.22);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-tealSoft selection:text-brand-tealDark">
+
+  <!-- Top Reading Progress Line -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-slate-200/80 z-50" aria-hidden="true">
+    <div id="reading-progress" class="h-full w-0 bg-brand-teal transition-all duration-150"></div>
+  </div>
+
+  <!-- Sticky Top Lab Header Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/90 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-14 flex items-center justify-between gap-3">
+        <!-- Brand / Module Title (badges removed, Week 1 applied) -->
+        <a href="#top" class="flex items-center gap-2 min-w-0">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="font-display font-bold text-xs sm:text-sm text-brand-tealDark truncate">
+              ICT 8 &middot; Navigating Figma &amp; Design Principles
+            </span>
+            <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
+              Week 1
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Section Links -->
+        <nav aria-label="Lab sections" class="hidden md:flex items-center gap-1 text-xs font-semibold text-ink-secondary">
+          <a href="#part-1" class="px-2.5 py-1.5 rounded-lg hover:bg-surface-subtle hover:text-brand-tealDark transition">
+            Part I: Figma
+          </a>
+          <a href="#participation-1" class="px-2.5 py-1.5 rounded-lg hover:bg-surface-subtle hover:text-brand-tealDark transition">
+            Knowledge Check
+          </a>
+          <a href="#part-2" class="px-2.5 py-1.5 rounded-lg hover:bg-surface-subtle hover:text-brand-tealDark transition">
+            Principles
+          </a>
+          <a href="#layout-spotlight" class="px-2.5 py-1.5 rounded-lg bg-brand-teal text-white hover:bg-brand-tealDark transition">
+            Layout Samples
+          </a>
+          <a href="#student-activity" class="px-2.5 py-1.5 rounded-lg hover:bg-surface-subtle hover:text-brand-tealDark transition">
+            Activity #1 &amp; DARB
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg text-ink-secondary hover:bg-surface-subtle transition">
+          <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-drawer" class="hidden md:hidden py-2.5 border-t border-slate-100 space-y-1 text-xs font-semibold text-ink-secondary">
+        <a href="#part-1" class="drawer-link block px-3 py-2 rounded-lg hover:bg-surface-subtle hover:text-brand-tealDark">Part I: Navigating Figma</a>
+        <a href="#participation-1" class="drawer-link block px-3 py-2 rounded-lg hover:bg-surface-subtle hover:text-brand-tealDark">Knowledge Check: Interface &amp; Tools</a>
+        <a href="#part-2" class="drawer-link block px-3 py-2 rounded-lg hover:bg-surface-subtle hover:text-brand-tealDark">Part II: Basic Design Principles</a>
+        <a href="#layout-spotlight" class="drawer-link block px-3 py-2 rounded-lg bg-brand-tealSoft text-brand-tealDark">Sample Web Layouts: Good vs. Bad &amp; Audit</a>
+        <a href="#student-activity" class="drawer-link block px-3 py-2 rounded-lg hover:bg-surface-subtle hover:text-brand-tealDark">Participation Activity #1, Wrap-Up &amp; DARB</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- TOP HEADER BANNER CARD (WEEK 1 + PETROL-TEAL MODULE BANNER)          -->
+    <!-- ===================================================================== -->
+    <section aria-labelledby="hero-title" class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-4 sm:p-5">
+      <div class="grid md:grid-cols-12 gap-4 items-center">
+        <!-- Left Course Summary -->
+        <div class="md:col-span-5 px-2 space-y-0.5">
+          <p class="text-[11px] font-semibold text-ink-muted">Junior High School &middot; Week 1</p>
+          <p class="font-display font-extrabold text-lg text-brand-tealDark leading-tight">ICT 8 &middot; Lesson Guide</p>
+          <p class="text-xs text-ink-secondary">Grade 8 Standardized ICT Module</p>
+        </div>
+
+        <!-- Right Deep Petrol-Teal Banner Card -->
+        <div class="md:col-span-7 rounded-xl bg-gradient-to-r from-brand-teal to-brand-tealDark text-white px-5 py-4 shadow-sm">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-teal-200">
+            Week 1 Lesson &amp; Lab Guide
+          </p>
+          <h1 id="hero-title" class="font-display text-lg sm:text-xl font-extrabold leading-snug mt-0.5">
+            Navigating Figma: Basic Design Principles
+          </h1>
+          <p class="text-xs text-teal-100/90 mt-1">
+            Explore Figma&rsquo;s workspace and essential tools, compare good vs. bad web layouts, and apply basic design principles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- OBJECTIVE / LESSON OVERVIEW CALLOUT STRIP                             -->
+    <!-- ===================================================================== -->
+    <section aria-label="Lesson Objectives" class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet px-5 py-4">
+      <div class="flex items-start gap-3.5">
+        <span class="w-6 h-6 rounded-md bg-brand-teal text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+          i
+        </span>
+        <div class="space-y-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
+          <p class="font-display font-bold text-brand-tealDark text-sm">
+            Lesson Focus: <span class="font-normal text-ink-secondary">Identify Figma&rsquo;s features, navigate its interface and toolbar tools, classify good vs. bad web layouts, and apply eight basic design principles.</span>
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="#part-1" class="px-3 py-1 rounded-lg bg-brand-tealSoft text-brand-tealDark font-semibold text-xs hover:bg-teal-100 transition">
+              Part I: Figma
+            </a>
+            <a href="#part-2" class="px-3 py-1 rounded-lg bg-surface-subtle text-brand-tealDark border border-slate-200 font-semibold text-xs hover:bg-slate-200/70 transition">
+              Part II: 8 Design Principles
+            </a>
+            <a href="#layout-spotlight" class="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-semibold text-xs hover:bg-amber-100 transition">
+              Sample Web Layouts
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PART I: NAVIGATING FIGMA                                              -->
+    <!-- ===================================================================== -->
+    <section id="part-1" aria-labelledby="part1-heading" class="space-y-6">
+      <!-- Section Header Card -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet px-5 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-md bg-brand-teal text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+            I
+          </span>
+          <div>
+            <h2 id="part1-heading" class="font-display text-lg sm:text-xl font-extrabold text-brand-tealDark">
+              Navigating Figma: Introduction, Features, Account &amp; Interface
+            </h2>
+            <p class="text-xs text-ink-muted">Part I of the ICT 8 Lesson Guide</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP A: INTRODUCTION TO FIGMA -->
+      <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-md bg-brand-teal text-white font-display font-bold text-xs">
+              PART A
+            </span>
+            <h3 class="font-display text-base sm:text-lg font-bold text-brand-tealDark">
+              Introduction to Figma
+            </h3>
+          </div>
+          <span class="text-[11px] font-semibold text-brand-teal bg-brand-tealSoft px-2.5 py-0.5 rounded-full">
+            Overview
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+          <strong class="text-ink-primary">Figma</strong> is a collaborative interface design tool. It allows multiple team members to work on the same design file simultaneously and provide feedback through comments within the file.
+        </p>
+        <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+          Figma can be used to design <strong class="text-ink-primary">websites</strong>, <strong class="text-ink-primary">mobile applications</strong>, and other <strong class="text-ink-primary">digital products</strong>.
+        </p>
+
+        <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-4 py-3 text-xs text-amber-950 leading-relaxed">
+          <strong class="text-amber-800">Grade 8 Note:</strong> Because Figma runs in a web browser and saves in the cloud, students can view shared files, leave comments, and collaborate with teammates smoothly.
+        </div>
+      </article>
+
+      <!-- STEP B: FEATURES OF FIGMA -->
+      <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-md bg-brand-teal text-white font-display font-bold text-xs">
+              PART B
+            </span>
+            <h3 class="font-display text-base sm:text-lg font-bold text-brand-tealDark">
+              Features of Figma
+            </h3>
+          </div>
+          <span class="text-[11px] font-semibold text-ink-muted">4 Key Features</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Vector Network</p>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Supports the creation and editing of vector shapes and paths.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Styles</p>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Allows reusable design properties, such as colors and text formatting, to be applied consistently.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Components</p>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Reusable interface elements that help maintain consistency across designs.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Real-time Collaboration</p>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Allows team members to work together and give feedback in a shared design file.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP C: CREATING A FIGMA ACCOUNT -->
+      <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-md bg-brand-teal text-white font-display font-bold text-xs">
+              PART C
+            </span>
+            <h3 class="font-display text-base sm:text-lg font-bold text-brand-tealDark">
+              Creating a Figma Account
+            </h3>
+          </div>
+          <span class="text-[11px] font-semibold text-ink-muted">5 Steps</span>
+        </div>
+
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <li class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <span class="inline-block w-5 h-5 rounded bg-brand-teal text-white font-bold text-[11px] text-center leading-5">1</span>
+            <p class="text-ink-secondary leading-relaxed pt-0.5">
+              Open a web browser and visit <strong class="text-brand-tealDark">https://www.figma.com/</strong>.
+            </p>
+          </li>
+          <li class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <span class="inline-block w-5 h-5 rounded bg-brand-teal text-white font-bold text-[11px] text-center leading-5">2</span>
+            <p class="text-ink-secondary leading-relaxed pt-0.5">
+              Choose <strong class="text-ink-primary">Continue with Google</strong> or sign up using an email address and password.
+            </p>
+          </li>
+          <li class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <span class="inline-block w-5 h-5 rounded bg-brand-teal text-white font-bold text-[11px] text-center leading-5">3</span>
+            <p class="text-ink-secondary leading-relaxed pt-0.5">
+              Agree to the <strong class="text-ink-primary">Terms and Conditions</strong>.
+            </p>
+          </li>
+          <li class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <span class="inline-block w-5 h-5 rounded bg-brand-teal text-white font-bold text-[11px] text-center leading-5">4</span>
+            <p class="text-ink-secondary leading-relaxed pt-0.5">
+              Verify the email address if email registration is used.
+            </p>
+          </li>
+          <li class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <span class="inline-block w-5 h-5 rounded bg-brand-teal text-white font-bold text-[11px] text-center leading-5">5</span>
+            <p class="text-ink-secondary leading-relaxed pt-0.5">
+              Start using <strong class="text-brand-tealDark">Figma</strong>.
+            </p>
+          </li>
+        </ol>
+      </article>
+
+      <!-- STEP D: PARTS OF THE FIGMA INTERFACE (INTERACTIVE DARK WORKBENCH) -->
+      <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-md bg-brand-teal text-white font-display font-bold text-xs">
+              PART D
+            </span>
+            <h3 class="font-display text-base sm:text-lg font-bold text-brand-tealDark">
+              Parts of the Figma Interface
+            </h3>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="canvas-mode-artboard" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-brand-teal text-white transition">
+              Frame 1 Canvas
+            </button>
+            <button id="canvas-mode-profile" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-surface-subtle text-ink-secondary border border-slate-200 hover:bg-slate-200/70 transition">
+              Profile Preview
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-ink-secondary">
+          Click any part of the Figma interface or toolbar below to inspect what it does.
+        </p>
+
+        <div class="grid lg:grid-cols-12 gap-4 items-start">
+          <!-- Modern Dark-Mode Figma UI Workbench -->
+          <div class="lg:col-span-8 rounded-2xl border border-[#383838] bg-[#1E1E1E] text-[#F3F4F6] overflow-hidden shadow-card select-none">
+            <div class="flex flex-col md:flex-row min-h-[455px]">
+
+              <!-- 1. Far-Left Narrow Vertical Rail -->
+              <aside aria-label="Figma Left Rail" class="w-full md:w-12 bg-[#252525] border-b md:border-b-0 md:border-r border-[#383838] px-2 py-2 md:py-2.5 flex md:flex-col items-center justify-between gap-2 shrink-0">
+                <div class="flex md:flex-col items-center gap-2">
+                  <button type="button" data-ui-part="menu" title="Figma Menu / File" class="figma-hot w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[#363636] transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M8 3h4v6H8a3 3 0 1 1 0-6Z" fill="#F24E1E"/>
+                      <path d="M12 3h4a3 3 0 1 1 0 6h-4V3Z" fill="#FF7262"/>
+                      <path d="M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" fill="#1ABCFE"/>
+                      <path d="M8 15h4v6a3 3 0 1 1-4-3v-3Z" fill="#A259FF"/>
+                      <path d="M8 9h4v6H8a3 3 0 0 1 0-6Z" fill="#0ACF83"/>
+                    </svg>
+                  </button>
+
+                  <button type="button" data-ui-part="menu" class="figma-hot w-8 h-8 rounded-lg bg-[#363636] text-white flex flex-col items-center justify-center gap-0.5 hover:bg-[#404040] transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13H7V3z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5"/>
+                    </svg>
+                    <span class="text-[8px] leading-none text-[#D1D5DB]">File</span>
+                  </button>
+
+                  <button type="button" data-ui-part="toolbar" class="figma-hot w-8 h-8 rounded-lg text-[#D1D5DB] flex flex-col items-center justify-center gap-0.5 hover:bg-[#363636] transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="8"/>
+                      <path stroke-linecap="round" d="M12 8v8M8 12h8"/>
+                    </svg>
+                    <span class="text-[8px] leading-none text-[#9CA3AF]">Assets</span>
+                  </button>
+
+                  <button type="button" data-ui-part="toolbar" class="figma-hot w-8 h-8 rounded-lg text-[#D1D5DB] flex flex-col items-center justify-center gap-0.5 hover:bg-[#363636] transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                    <span class="text-[8px] leading-none text-[#9CA3AF]">Tools</span>
+                  </button>
+
+                  <button type="button" data-ui-part="properties" class="figma-hot w-8 h-8 rounded-lg text-[#D1D5DB] flex flex-col items-center justify-center gap-0.5 hover:bg-[#363636] transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                    </svg>
+                    <span class="text-[8px] leading-none text-[#9CA3AF]">Vars</span>
+                  </button>
+                </div>
+
+                <span class="hidden md:block text-[9px] text-[#9CA3AF]">UI</span>
+              </aside>
+
+              <!-- 2. Left Project, Pages & Layers Panel -->
+              <aside aria-label="Layers and Pages" class="w-full md:w-52 bg-[#2C2C2C] border-b md:border-b-0 md:border-r border-[#383838] flex flex-col shrink-0">
+                <button type="button" data-ui-part="project-name" class="figma-hot w-full text-left px-3 py-2.5 border-b border-[#383838] hover:bg-[#363636] transition flex items-start justify-between">
+                  <div>
+                    <div class="flex items-center gap-1 text-xs font-semibold text-white">
+                      <span>Untitled</span>
+                      <svg class="w-3 h-3 text-[#9CA3AF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                      </svg>
+                    </div>
+                    <p class="text-[11px] text-[#9CA3AF] mt-0.5">Drafts</p>
+                  </div>
+                  <span class="text-[10px] text-[#D1D5DB] px-1.5 py-0.5 rounded bg-[#252525] border border-[#383838]">File</span>
+                </button>
+
+                <div class="px-2 py-2.5 border-b border-[#383838]">
+                  <div class="flex items-center justify-between px-1.5 mb-1.5">
+                    <span class="text-[11px] font-semibold text-[#D1D5DB]">Pages</span>
+                    <div class="flex items-center gap-1.5 text-[#9CA3AF]">
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+                      </svg>
+                      <span class="text-xs leading-none">+</span>
+                    </div>
+                  </div>
+                  <div class="px-2.5 py-1.5 rounded-md bg-[#363636] text-[11px] font-medium text-white">
+                    Page 1
+                  </div>
+                </div>
+
+                <div class="p-2 flex-1 space-y-1">
+                  <div class="flex items-center justify-between px-1.5 py-1">
+                    <span class="text-[11px] font-semibold text-[#D1D5DB]">Layers</span>
+                  </div>
+                  <button type="button" data-ui-part="layers" class="figma-hot figma-hot-selected w-full flex items-center gap-2 px-2.5 py-1.5 rounded bg-[#3B4A5A] border border-[#0D99FF]/50 text-left text-xs font-medium text-white transition">
+                    <span class="text-[#9CA3AF] font-bold">#</span>
+                    <span class="truncate">Frame 1</span>
+                  </button>
+                </div>
+              </aside>
+
+              <!-- 3. Center Canvas + Bottom Floating Toolbar -->
+              <div class="flex-1 flex flex-col justify-between bg-[#1E1E1E] relative min-w-0">
+                <div class="h-10 px-3 flex items-center justify-between md:justify-end">
+                  <span class="md:hidden text-[11px] font-mono text-[#9CA3AF]">Frame 1 &bull; 800 &times; 300</span>
+                </div>
+
+                <div class="flex-1 px-4 sm:px-8 pb-4 flex flex-col items-center justify-center">
+                  <div class="w-full max-w-[490px]">
+                    <div class="flex items-center justify-between text-[11px] mb-1">
+                      <button type="button" data-ui-part="layers" class="figma-hot text-[#0D99FF] font-semibold hover:underline">
+                        Frame 1
+                      </button>
+                      <span class="text-[#9CA3AF] font-mono text-[10px]">X: -558 &middot; Y: -280</span>
+                    </div>
+
+                    <div id="figma-canvas-frame" data-ui-part="frame-tool" class="figma-hot relative bg-white text-[#0F172A] border-2 border-[#0D99FF] min-h-[176px] p-4 flex flex-col justify-between cursor-pointer">
+                      <span class="w-2 h-2 bg-white border border-[#0D99FF] absolute -top-1 -left-1"></span>
+                      <span class="w-2 h-2 bg-white border border-[#0D99FF] absolute -top-1 -right-1"></span>
+                      <span class="w-2 h-2 bg-white border border-[#0D99FF] absolute -bottom-1 -left-1"></span>
+                      <span class="w-2 h-2 bg-white border border-[#0D99FF] absolute -bottom-1 -right-1"></span>
+
+                      <div id="frame-view-artboard" class="my-auto text-center py-4 space-y-1">
+                        <p class="text-xs font-semibold text-slate-400">Frame 1 &bull; White Canvas (#FFFFFF)</p>
+                        <p class="text-[11px] text-slate-400">Click Frame 1 or toolbar icons to inspect</p>
+                      </div>
+
+                      <div id="frame-view-profile" class="hidden space-y-2.5">
+                        <div class="flex items-center gap-3">
+                          <div class="w-10 h-10 rounded-full bg-brand-teal text-white font-bold text-xs flex items-center justify-center shrink-0">
+                            G8
+                          </div>
+                          <div>
+                            <p class="text-xs font-bold text-brand-tealDark">Grade 8 Student Profile</p>
+                            <p class="text-[11px] text-slate-500">Section: ICT 8 &middot; Alignment, Contrast &amp; Hierarchy</p>
+                          </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-[11px]">
+                          <div class="rounded bg-slate-50 border border-slate-200 px-2.5 py-1.5">
+                            <span class="font-semibold text-brand-tealDark">Favorite Tool:</span> Frame &amp; Type
+                          </div>
+                          <div class="rounded bg-slate-50 border border-slate-200 px-2.5 py-1.5">
+                            <span class="font-semibold text-brand-tealDark">Goal:</span> Clean White Space
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-2.5 flex justify-center">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#0D99FF] text-white text-[11px] font-mono font-semibold">
+                        <span>800</span>
+                        <span class="inline-flex flex-col gap-[1.5px] opacity-90" aria-hidden="true">
+                          <span class="w-2.5 h-[1.5px] bg-white"></span>
+                          <span class="w-2.5 h-[1.5px] bg-white"></span>
+                          <span class="w-2.5 h-[1.5px] bg-white"></span>
+                        </span>
+                        <span>300</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Floating Pill Toolbar -->
+                <div class="px-3 pb-3.5 pt-1 flex justify-center">
+                  <div role="toolbar" aria-label="Figma Toolbar Tools" class="inline-flex flex-wrap items-center gap-1 bg-[#2C2C2C] border border-[#383838] rounded-xl px-2 py-1.5 shadow-figmaDock">
+                    <button type="button" data-ui-part="select-tool" class="figma-hot px-2 py-1.5 rounded-lg bg-[#0D99FF] text-white flex items-center gap-1 text-xs font-semibold transition" title="Select Tool (Move & Scale)">
+                      <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M5 3l14 8-6 2 3 7-3 1-3-7-5 4V3z"/>
+                      </svg>
+                      <span class="text-[10px]">&#9662;</span>
+                    </button>
+
+                    <button type="button" data-ui-part="frame-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] flex items-center gap-1 text-xs font-mono transition" title="Frame Tool & Slice">
+                      <span>#</span>
+                      <span class="text-[10px] text-[#9CA3AF]">&#9662;</span>
+                    </button>
+
+                    <button type="button" data-ui-part="shape-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] flex items-center gap-1 text-xs transition" title="Shape Tools">
+                      <span class="w-3.5 h-3.5 border-[1.7px] border-current rounded-[2px] inline-block"></span>
+                      <span class="text-[10px] text-[#9CA3AF]">&#9662;</span>
+                    </button>
+
+                    <button type="button" data-ui-part="pen-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] flex items-center gap-1 text-xs transition" title="Pen Tool & Pencil Dropdown">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                      </svg>
+                      <span class="text-[10px] text-[#9CA3AF]">&#9662;</span>
+                    </button>
+
+                    <button type="button" data-ui-part="type-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] flex items-center gap-1 text-xs font-serif font-bold transition" title="Type Tool">
+                      <span>T</span>
+                      <span class="text-[10px] font-sans text-[#9CA3AF]">&#9662;</span>
+                    </button>
+
+                    <button type="button" data-ui-part="comment-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] flex items-center gap-1 text-xs transition" title="Comment Tool">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                      </svg>
+                      <span class="text-[10px] text-[#9CA3AF]">&#9662;</span>
+                    </button>
+
+                    <button type="button" data-ui-part="toolbar" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] flex items-center gap-1 text-xs transition" title="More Toolbar Options">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/>
+                        <rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>
+                      </svg>
+                      <span class="text-[10px] text-[#9CA3AF]">&#9662;</span>
+                    </button>
+
+                    <span class="h-4 w-px bg-[#383838] mx-0.5"></span>
+
+                    <button type="button" data-ui-part="pen-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] text-xs transition" title="Pencil Sketch">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+                      </svg>
+                    </button>
+                    <button type="button" data-ui-part="properties" class="figma-hot px-2 py-1.5 rounded-lg bg-[#383838] text-white text-xs transition" title="Layout Inspector">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>
+                      </svg>
+                    </button>
+                    <button type="button" data-ui-part="properties" class="figma-hot px-2 py-1.5 rounded-lg text-[#9CA3AF] hover:bg-[#363636] text-[10px] font-mono transition" title="Code">
+                      &lt;/&gt;
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Right Properties Panel -->
+              <aside aria-label="Properties Panel" class="w-full md:w-60 bg-[#2C2C2C] border-t md:border-t-0 md:border-l border-[#383838] p-3 space-y-2.5 text-[11px] shrink-0 relative">
+                <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-[#383838]">
+                  <button type="button" data-ui-part="collaboration" class="figma-hot flex items-center gap-1 px-1.5 py-1 rounded-md hover:bg-[#363636] transition" title="Collaborators">
+                    <span class="w-5 h-5 rounded-full bg-amber-500 text-[#1E1E1E] text-[10px] font-bold flex items-center justify-center">S8</span>
+                    <svg class="w-2.5 h-2.5 text-[#9CA3AF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                  </button>
+
+                  <button type="button" data-ui-part="play-view" class="figma-hot flex items-center gap-0.5 px-1.5 py-1 rounded-md text-[#D1D5DB] hover:bg-[#363636] transition" title="Play / View Prototype">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 4l14 8-14 8V4z"/>
+                    </svg>
+                    <svg class="w-2.5 h-2.5 text-[#9CA3AF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                  </button>
+
+                  <button type="button" data-ui-part="share" class="figma-hot px-2.5 py-1 rounded-md bg-[#0D99FF] hover:bg-[#0B84DC] text-white text-[11px] font-semibold transition">
+                    Share
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between border-b border-[#383838] pb-2">
+                  <div class="flex items-center gap-3 font-medium">
+                    <button type="button" data-ui-part="properties" class="figma-hot text-white font-semibold">Design</button>
+                    <button type="button" data-ui-part="play-view" class="figma-hot text-[#9CA3AF] hover:text-white">Prototype</button>
+                  </div>
+                  <span class="text-[#9CA3AF] font-mono text-[10px]">100% &#9662;</span>
+                </div>
+
+                <button type="button" data-ui-part="properties" class="figma-hot w-full flex items-center justify-between py-1 px-1.5 rounded hover:bg-[#363636] transition">
+                  <span class="font-semibold text-white flex items-center gap-1">
+                    <span>Frame</span>
+                    <span class="text-[10px] text-[#9CA3AF]">&#9662;</span>
+                  </span>
+                  <span class="flex items-center gap-2 text-[10px] font-mono text-[#9CA3AF]">
+                    <span>&lt;/&gt;</span>
+                    <span>&#9681;</span>
+                  </span>
+                </button>
+
+                <div class="border-t border-[#383838] pt-2 space-y-1.5">
+                  <p class="font-semibold text-[#D1D5DB]">Position</p>
+                  <div class="grid grid-cols-6 gap-1 text-[#9CA3AF] font-mono text-[10px]">
+                    <span class="py-1 rounded bg-[#252525] text-center">&#8676;</span>
+                    <span class="py-1 rounded bg-[#252525] text-center">&#8596;</span>
+                    <span class="py-1 rounded bg-[#252525] text-center">&#8677;</span>
+                    <span class="py-1 rounded bg-[#252525] text-center">&#8613;</span>
+                    <span class="py-1 rounded bg-[#252525] text-center">&#8597;</span>
+                    <span class="py-1 rounded bg-[#252525] text-center">&#8615;</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
+                    <div class="bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 flex justify-between">
+                      <span class="text-[#9CA3AF]">X</span>
+                      <span class="text-white">-558</span>
+                    </div>
+                    <div class="bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 flex justify-between">
+                      <span class="text-[#9CA3AF]">Y</span>
+                      <span class="text-white">-280</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 font-mono text-[10px]">
+                    <div class="flex-1 bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 flex justify-between">
+                      <span class="text-[#9CA3AF]">&#8635;</span>
+                      <span class="text-white">0&deg;</span>
+                    </div>
+                    <span class="px-2 py-1 rounded bg-[#252525] text-[#9CA3AF]">&#8634;</span>
+                    <span class="px-2 py-1 rounded bg-[#252525] text-[#9CA3AF]">&#8596;</span>
+                    <span class="px-2 py-1 rounded bg-[#252525] text-[#9CA3AF]">&#8597;</span>
+                  </div>
+                </div>
+
+                <div class="border-t border-[#383838] pt-2 space-y-1.5">
+                  <p class="font-semibold text-[#D1D5DB]">Layout</p>
+                  <div class="grid grid-cols-4 gap-1 text-[#9CA3AF] font-mono text-[10px]">
+                    <span class="py-1 rounded bg-[#252525] text-center">&#9744;</span>
+                    <span class="py-1 rounded bg-[#252525] text-center">&#8595;</span>
+                    <span class="py-1 rounded bg-[#252525] text-center">&#8594;</span>
+                    <span class="py-1 rounded bg-[#252525] text-center">&#8862;</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
+                    <div class="bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 flex justify-between">
+                      <span class="text-[#9CA3AF]">W</span>
+                      <span class="text-white">800</span>
+                    </div>
+                    <div class="bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 flex justify-between">
+                      <span class="text-[#9CA3AF]">H</span>
+                      <span class="text-white">300</span>
+                    </div>
+                  </div>
+                  <label class="flex items-center gap-2 text-[10px] text-[#D1D5DB]">
+                    <input type="checkbox" checked disabled class="accent-[#0D99FF] rounded" />
+                    <span>Clip content</span>
+                  </label>
+                </div>
+
+                <div class="border-t border-[#383838] pt-2 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <p class="font-semibold text-[#D1D5DB]">Appearance</p>
+                    <span class="text-[10px] text-[#9CA3AF]">&#9673;</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
+                    <div class="bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 text-white">100%</div>
+                    <div class="bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 text-white">0</div>
+                  </div>
+                </div>
+
+                <button type="button" data-ui-part="properties" title="Figma Help & Shortcuts" class="figma-hot hidden md:flex w-6 h-6 rounded-full bg-[#363636] border border-[#4A4A4A] text-[#D1D5DB] text-xs font-bold items-center justify-center hover:bg-[#404040] transition ml-auto">
+                  ?
+                </button>
+              </aside>
+
+            </div>
+          </div>
+
+          <!-- Selected Interface Part Details Card -->
+          <div class="lg:col-span-4 rounded-xl bg-surface-subtle border border-slate-200/90 p-5 space-y-3">
+            <span id="ui-detail-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-brand-tealSoft text-brand-tealDark text-xs font-bold">
+              Essential Toolbar Tool
+            </span>
+            <h4 id="ui-detail-title" class="font-display text-base font-bold text-brand-tealDark">
+              Select Tool
+            </h4>
+            <p id="ui-detail-desc" class="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+              Includes Move and Scale options so you can select, position, and resize objects on your canvas.
+            </p>
+            <div class="pt-2.5 border-t border-slate-200/80 text-xs text-ink-secondary">
+              <strong class="text-brand-tealDark">Tip: </strong>
+              <span id="ui-detail-tip">Click an element on Frame 1 to inspect its settings in the Properties Panel.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 Parts of the Figma Interface Reference Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80">
+            <p class="text-xs font-bold text-brand-tealDark">Menu / Hamburger Menu</p>
+            <p class="text-xs text-ink-secondary mt-1">Provides access to preferences, plugins, libraries, account settings, and customization options.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80">
+            <p class="text-xs font-bold text-brand-tealDark">Toolbar</p>
+            <p class="text-xs text-ink-secondary mt-1">Contains tools for selecting, creating frames, drawing shapes, Pen/Pencil tools, text, and commenting.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80">
+            <p class="text-xs font-bold text-brand-tealDark">Layers Panel</p>
+            <p class="text-xs text-ink-secondary mt-1">Displays and organizes the objects and layers in the design.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80">
+            <p class="text-xs font-bold text-brand-tealDark">Project Name</p>
+            <p class="text-xs text-ink-secondary mt-1">Identifies the current design file.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80">
+            <p class="text-xs font-bold text-brand-tealDark">Properties Panel</p>
+            <p class="text-xs text-ink-secondary mt-1">Displays settings and properties for the selected object.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80">
+            <p class="text-xs font-bold text-brand-tealDark">Collaboration</p>
+            <p class="text-xs text-ink-secondary mt-1">Provides access to collaborators and shared-work features.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80">
+            <p class="text-xs font-bold text-brand-tealDark">Play / View</p>
+            <p class="text-xs text-ink-secondary mt-1">Previews the design or prototype.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-subtle border border-slate-200/80">
+            <p class="text-xs font-bold text-brand-tealDark">Share Button</p>
+            <p class="text-xs text-ink-secondary mt-1">Allows the design file to be shared with others.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP E: ESSENTIAL TOOLBAR TOOLS -->
+      <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-md bg-brand-teal text-white font-display font-bold text-xs">
+              PART E
+            </span>
+            <h3 class="font-display text-base sm:text-lg font-bold text-brand-tealDark">
+              Essential Toolbar Tools
+            </h3>
+          </div>
+          <span class="text-[11px] font-semibold text-ink-muted">6 Core Tools</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Select Tool</p>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Includes <strong class="text-ink-primary">Move</strong> and <strong class="text-ink-primary">Scale</strong> options.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Frame Tool</p>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Creates artboards or frames using custom dimensions or preset device sizes; the <strong class="text-ink-primary">Slice</strong> tool can specify an area for export.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Shape Tools</p>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Create basic predefined shapes.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Pen Tool</p>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Creates custom vector shapes using anchor points; the <strong class="text-ink-primary">Pencil</strong> tool is available in its dropdown.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Type Tool</p>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Adds text elements to a design.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-1">
+            <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Comment Tool</p>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Adds, views, and replies to comments in the design file.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- KNOWLEDGE CHECK (PART I): INTERFACE & TOOLBAR TOOLS -->
+      <article id="participation-1" aria-labelledby="p1-check-heading" class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Knowledge Check</span>
+            <h3 id="p1-check-heading" class="font-display text-base sm:text-lg font-bold text-brand-tealDark mt-0.5">
+              Identify the parts of the Figma interface and explain the purpose of selected toolbar tools.
+            </h3>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="p1-score" class="text-xs font-bold px-3 py-1 rounded-lg bg-brand-tealSoft text-brand-tealDark">
+              0 / 4 Correct
+            </span>
+            <button id="p1-reset" type="button" class="text-xs font-semibold px-3 py-1 rounded-lg border border-slate-200 text-ink-secondary hover:bg-surface-subtle transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div id="p1-questions" class="grid md:grid-cols-2 gap-4">
+          <!-- Q1 -->
+          <div data-q="q1" class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-2">
+            <p class="text-xs sm:text-sm font-semibold text-brand-tealDark">
+              1. Which interface area displays and organizes objects and layers in your design?
+            </p>
+            <div class="space-y-1.5 text-xs">
+              <button type="button" data-correct="false" data-msg="The Properties Panel displays settings and properties for the selected object." class="p1-opt w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-teal transition">
+                Properties Panel
+              </button>
+              <button type="button" data-correct="true" data-msg="Correct! The Layers Panel displays and organizes the objects and layers in the design." class="p1-opt w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-teal transition">
+                Layers Panel
+              </button>
+              <button type="button" data-correct="false" data-msg="Play / View previews the design or prototype." class="p1-opt w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-teal transition">
+                Play / View
+              </button>
+            </div>
+            <p class="p1-feedback hidden text-xs font-medium px-3 py-2 rounded-lg"></p>
+          </div>
+
+          <!-- Q2 -->
+          <div data-q="q2" class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-2">
+            <p class="text-xs sm:text-sm font-semibold text-brand-tealDark">
+              2. Which toolbar tool creates artboards or frames and includes the Slice tool for export areas?
+            </p>
+            <div class="space-y-1.5 text-xs">
+              <button type="button" data-correct="false" data-msg="Shape Tools create basic predefined shapes." class="p1-opt w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-teal transition">
+                Shape Tools
+              </button>
+              <button type="button" data-correct="true" data-msg="Correct! The Frame Tool creates frames or artboards, and its Slice tool specifies an area for export." class="p1-opt w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-teal transition">
+                Frame Tool
+              </button>
+              <button type="button" data-correct="false" data-msg="The Comment Tool adds, views, and replies to comments." class="p1-opt w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-teal transition">
+                Comment Tool
+              </button>
+            </div>
+            <p class="p1-feedback hidden text-xs font-medium px-3 py-2 rounded-lg"></p>
+          </div>
+
+          <!-- Q3 -->
+          <div data-q="q3" class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-2">
+            <p class="text-xs sm:text-sm font-semibold text-brand-tealDark">
+              3. Which tool creates custom vector shapes with anchor points and has the Pencil tool in its dropdown?
+            </p>
+            <div class="space-y-1.5 text-xs">
+              <button type="button" data-correct="true" data-msg="Correct! The Pen Tool creates custom vector shapes using anchor points, and the Pencil tool is in its dropdown." class="p1-opt w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-teal transition">
+                Pen Tool
+              </button>
+              <button type="button" data-correct="false" data-msg="The Type Tool adds text elements to a design." class="p1-opt w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-teal transition">
+                Type Tool
+              </button>
+              <button type="button" data-correct="false" data-msg="The Share Button allows the design file to be shared with others." class="p1-opt w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-teal transition">
+                Share Button
+              </button>
+            </div>
+            <p class="p1-feedback hidden text-xs font-medium px-3 py-2 rounded-lg"></p>
+          </div>
+
+          <!-- Q4 -->
+          <div data-q="q4" class="p-4 rounded-xl bg-surface-subtle border border-slate-200/80 space-y-2">
+            <p class="text-xs sm:text-sm font-semibold text-brand-tealDark">
+              4. Which interface part provides access to preferences, plugins, libraries, and account settings?
+            </p>
+            <div class="space-y-1.5 text-xs">
+              <button type="button" data-correct="false" data-msg="The Project Name identifies the current design file." class="p1-opt w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-teal transition">
+                Project Name
+              </button>
+              <button type="button" data-correct="true" data-msg="Correct! The Menu / Hamburger Menu gives access to preferences, plugins, libraries, account settings, and customization." class="p1-opt w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-teal transition">
+                Menu / Hamburger Menu
+              </button>
+              <button type="button" data-correct="false" data-msg="The Select Tool includes Move and Scale options." class="p1-opt w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-teal transition">
+                Select Tool
+              </button>
+            </div>
+            <p class="p1-feedback hidden text-xs font-medium px-3 py-2 rounded-lg"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PART II: BASIC DESIGN PRINCIPLES                                      -->
+    <!-- ===================================================================== -->
+    <section id="part-2" aria-labelledby="part2-heading" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet px-5 py-4 flex items-center gap-3">
+        <span class="w-7 h-7 rounded-md bg-brand-teal text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+          II
+        </span>
+        <div>
+          <h2 id="part2-heading" class="font-display text-lg sm:text-xl font-extrabold text-brand-tealDark">
+            Basic Design Principles
+          </h2>
+          <p class="text-xs text-ink-secondary">
+            Good website design helps users understand information, navigate a page, and identify important content.
+          </p>
+        </div>
+      </div>
+
+      <!-- 8 Design Principles Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-4 space-y-1.5">
+          <span class="text-[11px] font-bold text-brand-teal">01 &bull; Principle</span>
+          <h3 class="font-display text-sm font-bold text-brand-tealDark">Balance</h3>
+          <p class="text-xs text-ink-secondary leading-relaxed">
+            Distributes visual elements so that the design feels stable.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-4 space-y-1.5">
+          <span class="text-[11px] font-bold text-brand-teal">02 &bull; Principle</span>
+          <h3 class="font-display text-sm font-bold text-brand-tealDark">Alignment</h3>
+          <p class="text-xs text-ink-secondary leading-relaxed">
+            Positions elements in an organized way.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-4 space-y-1.5">
+          <span class="text-[11px] font-bold text-brand-teal">03 &bull; Principle</span>
+          <h3 class="font-display text-sm font-bold text-brand-tealDark">Contrast</h3>
+          <p class="text-xs text-ink-secondary leading-relaxed">
+            Makes important elements stand out through differences in color, size, or appearance.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-4 space-y-1.5">
+          <span class="text-[11px] font-bold text-brand-teal">04 &bull; Principle</span>
+          <h3 class="font-display text-sm font-bold text-brand-tealDark">Repetition / Consistency</h3>
+          <p class="text-xs text-ink-secondary leading-relaxed">
+            Reuses visual styles and patterns throughout the design.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-4 space-y-1.5">
+          <span class="text-[11px] font-bold text-brand-teal">05 &bull; Principle</span>
+          <h3 class="font-display text-sm font-bold text-brand-tealDark">Proximity</h3>
+          <p class="text-xs text-ink-secondary leading-relaxed">
+            Places related elements near one another.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-4 space-y-1.5">
+          <span class="text-[11px] font-bold text-brand-teal">06 &bull; Principle</span>
+          <h3 class="font-display text-sm font-bold text-brand-tealDark">Hierarchy</h3>
+          <p class="text-xs text-ink-secondary leading-relaxed">
+            Organizes content according to its level of importance.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-4 space-y-1.5">
+          <span class="text-[11px] font-bold text-brand-teal">07 &bull; Principle</span>
+          <h3 class="font-display text-sm font-bold text-brand-tealDark">White Space</h3>
+          <p class="text-xs text-ink-secondary leading-relaxed">
+            Leaves empty space around elements to improve clarity and readability.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-4 space-y-1.5">
+          <span class="text-[11px] font-bold text-brand-teal">08 &bull; Principle</span>
+          <h3 class="font-display text-sm font-bold text-brand-tealDark">Simplicity</h3>
+          <p class="text-xs text-ink-secondary leading-relaxed">
+            Avoids unnecessary elements and keeps the design easy to understand.
+          </p>
+        </article>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- DARK PETROL-TEAL SPOTLIGHT CARD: SAMPLE WEB LAYOUTS                 -->
+      <!-- (AIRBNB, ROADSIDECAMERIDA.COM, FEDEX, THE WORLD'S WORST WEBSITE)    -->
+      <!-- =================================================================== -->
+      <article id="layout-spotlight" aria-labelledby="spotlight-heading" class="rounded-2xl bg-gradient-to-br from-brand-teal to-brand-tealDark text-white shadow-card p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/15 pb-4">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-md bg-amber-400 text-slate-900 font-display font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+              P
+            </span>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                Participation &middot; Sample Web Layouts
+              </p>
+              <h3 id="spotlight-heading" class="font-display text-lg sm:text-xl font-extrabold leading-snug">
+                Identify Which Web Layout is Good or Bad &amp; Which Design Principles Are Applied or Missing
+              </h3>
+            </div>
+          </div>
+          <span id="layout-score-badge" class="text-xs font-bold px-3 py-1 rounded-lg bg-white/15 text-amber-200 border border-white/20 self-start sm:self-auto shrink-0">
+            0 / 4 Classified
+          </span>
+        </div>
+
+        <!-- Step 1: Classify the 4 Sample Web Layouts -->
+        <div class="space-y-3">
+          <p class="text-xs sm:text-sm text-teal-100 leading-relaxed">
+            <strong class="text-amber-300">Step 1 — Good or Bad Layout Check:</strong> Inspect each sample webpage layout from the lesson slides and decide whether it is a <strong class="text-white">Good Layout</strong> or a <strong class="text-white">Bad Layout</strong>.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+
+            <!-- SAMPLE 1: AIRBNB (GOOD LAYOUT) -->
+            <div data-sample-id="airbnb" class="layout-card rounded-xl bg-white text-ink-primary border border-slate-200 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="bg-[#DDDDF2] p-2.5 space-y-2">
+                  <!-- Top Search Header -->
+                  <div class="bg-white rounded-md px-2.5 py-1.5 flex items-center justify-between gap-1.5 shadow-sm border border-slate-200/80">
+                    <span class="font-display font-extrabold text-[11px] text-rose-500">airbnb</span>
+                    <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-full px-2 py-0.5 text-[9px] text-slate-700 shadow-2xs">
+                      <span class="font-semibold">Anywhere</span>
+                      <span class="text-slate-300">|</span>
+                      <span>Any week</span>
+                      <span class="text-slate-300">|</span>
+                      <span class="text-slate-400">Add guests</span>
+                      <span class="w-3.5 h-3.5 rounded-full bg-rose-500 text-white inline-flex items-center justify-center text-[8px]">&#128269;</span>
+                    </div>
+                    <span class="text-[8px] font-semibold text-slate-600 hidden sm:inline">Airbnb your home</span>
+                  </div>
+
+                  <!-- Category Strip -->
+                  <div class="bg-white rounded-md px-2 py-1 flex items-center justify-between text-[8px] text-slate-600 border border-slate-200/70">
+                    <span class="font-bold text-slate-900 border-b-2 border-slate-900 pb-0.5">Icons</span>
+                    <span>Amazing pools</span>
+                    <span>Beachfront</span>
+                    <span>Cabins</span>
+                    <span>Domes</span>
+                  </div>
+
+                  <!-- 4-Column Listing Card Grid -->
+                  <div class="bg-white rounded-md p-2 grid grid-cols-4 gap-1.5 border border-slate-200/70">
+                    <div class="space-y-0.5">
+                      <div class="h-11 rounded bg-gradient-to-br from-amber-900 via-stone-700 to-amber-600"></div>
+                      <p class="text-[8px] font-bold text-slate-800 truncate">Living Room Session</p>
+                      <p class="text-[7px] text-slate-500 truncate">Hosted by Doja Cat</p>
+                      <p class="text-[7px] font-semibold text-slate-700">Sold out</p>
+                    </div>
+                    <div class="space-y-0.5">
+                      <div class="h-11 rounded bg-gradient-to-br from-pink-300 via-fuchsia-200 to-amber-200"></div>
+                      <p class="text-[8px] font-bold text-slate-800 truncate">Playdate at Polly&rsquo;s</p>
+                      <p class="text-[7px] text-slate-500 truncate">Hosted by Polly Pocket</p>
+                      <p class="text-[7px] font-semibold text-slate-700">Sold out</p>
+                    </div>
+                    <div class="space-y-0.5">
+                      <div class="h-11 rounded bg-gradient-to-br from-purple-300 via-violet-200 to-lime-200"></div>
+                      <p class="text-[8px] font-bold text-slate-800 truncate">Sleepover Compact</p>
+                      <p class="text-[7px] text-slate-500 truncate">Hosted by Polly Pocket</p>
+                      <p class="text-[7px] font-semibold text-slate-700">Sold out</p>
+                    </div>
+                    <div class="space-y-0.5">
+                      <div class="h-11 rounded bg-gradient-to-br from-red-900 via-rose-700 to-amber-200"></div>
+                      <p class="text-[8px] font-bold text-slate-800 truncate">Go VIP with Kevin Hart</p>
+                      <p class="text-[7px] text-slate-500 truncate">Hosted by Kevin Hart</p>
+                      <p class="text-[7px] font-semibold text-slate-700">Sold out</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3.5 border-t border-slate-100 space-y-2">
+                <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Sample 1: Airbnb</p>
+                <div class="flex gap-2">
+                  <button type="button" data-guess="good" class="classify-btn flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold border border-teal-300 bg-brand-tealSoft text-brand-tealDark hover:bg-brand-teal hover:text-white transition">
+                    Good Layout
+                  </button>
+                  <button type="button" data-guess="bad" class="classify-btn flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold border border-rose-200 bg-brand-coralSoft text-brand-coral hover:bg-brand-coral hover:text-white transition">
+                    Bad Layout
+                  </button>
+                </div>
+                <p class="classify-feedback hidden text-[11px] font-medium px-2.5 py-1.5 rounded-lg"></p>
+              </div>
+            </div>
+
+            <!-- SAMPLE 2: ROADSIDECAMERIDA.COM (BAD LAYOUT) -->
+            <div data-sample-id="roadside" class="layout-card rounded-xl bg-white text-ink-primary border border-slate-200 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="bg-[#DDDDF2] p-2.5">
+                  <div class="bg-white rounded-md border border-slate-300 overflow-hidden">
+                    <!-- Masthead & Nav Bar -->
+                    <div class="px-2.5 py-1 flex items-center justify-between border-b-2 border-amber-500">
+                      <span class="font-serif font-extrabold text-[11px] text-slate-900">RoadsideAmerica.com</span>
+                      <span class="text-[7px] text-slate-600 hidden sm:inline">Your Online Guide to Offbeat Tourist Attractions</span>
+                    </div>
+                    <div class="bg-zinc-700 text-white px-2 py-0.5 text-[7px] flex items-center justify-between">
+                      <span>Home | Maps | Tips | Blog | My Sights | Video | Mobile</span>
+                      <span class="bg-yellow-200 text-slate-900 px-1 rounded-xs font-semibold">Search</span>
+                    </div>
+
+                    <!-- 3-Column Crowded Directory Layout -->
+                    <div class="p-2 grid grid-cols-12 gap-1.5 text-[7px]">
+                      <div class="col-span-3 space-y-1.5">
+                        <div class="bg-slate-50 border border-slate-200 p-1">
+                          <p class="font-bold text-slate-800">My Sights</p>
+                          <p class="text-slate-500 leading-tight">Create and save road trips</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-1">
+                          <p class="font-bold text-slate-800">Mobile Apps</p>
+                          <p class="text-slate-500 leading-tight">Road trip tools &amp; maps</p>
+                        </div>
+                      </div>
+
+                      <div class="col-span-5 space-y-1">
+                        <div class="h-12 rounded bg-gradient-to-r from-sky-500 via-sky-400 to-blue-600 p-1.5 flex flex-col justify-center text-white">
+                          <p class="font-extrabold text-[9px] text-yellow-200 leading-none">Chicken Boy</p>
+                          <p class="text-[7px] leading-tight mt-0.5">The Muffler Man. Los Angeles, CA</p>
+                          <span class="mt-1 inline-block w-fit bg-amber-400 text-slate-950 font-bold text-[6px] px-1 rounded-xs">SIGHT OF THE WEEK</span>
+                        </div>
+                        <div class="bg-yellow-100 border border-yellow-300 p-1 text-[7px] text-slate-800">
+                          <p class="font-bold text-green-800">Find Attractions and Oddities</p>
+                          <p class="truncate">State Favorites &bull; Map-a-City</p>
+                        </div>
+                      </div>
+
+                      <div class="col-span-4 space-y-1">
+                        <div class="bg-green-100 border border-green-300 p-1 text-green-950 space-y-0.5">
+                          <p class="font-bold text-[8px]">Field Reports</p>
+                          <p class="underline truncate">&bull; Sight of the Week</p>
+                          <p class="underline truncate">&bull; Russell Military</p>
+                          <p class="underline truncate">&bull; Matchbox Road</p>
+                          <p class="underline truncate">&bull; Rubel Castle</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3.5 border-t border-slate-100 space-y-2">
+                <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Sample 2: RoadsideAmerica.com</p>
+                <div class="flex gap-2">
+                  <button type="button" data-guess="good" class="classify-btn flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold border border-teal-300 bg-brand-tealSoft text-brand-tealDark hover:bg-brand-teal hover:text-white transition">
+                    Good Layout
+                  </button>
+                  <button type="button" data-guess="bad" class="classify-btn flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold border border-rose-200 bg-brand-coralSoft text-brand-coral hover:bg-brand-coral hover:text-white transition">
+                    Bad Layout
+                  </button>
+                </div>
+                <p class="classify-feedback hidden text-[11px] font-medium px-2.5 py-1.5 rounded-lg"></p>
+              </div>
+            </div>
+
+            <!-- SAMPLE 3: FEDEX (GOOD LAYOUT) -->
+            <div data-sample-id="fedex" class="layout-card rounded-xl bg-white text-ink-primary border border-slate-200 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="bg-[#DDDDF2] p-2.5">
+                  <div class="rounded-md overflow-hidden border border-slate-300">
+                    <!-- Purple Navigation Bar -->
+                    <div class="bg-[#4D148C] text-white px-2.5 py-1.5 flex items-center justify-between text-[8px]">
+                      <span class="font-extrabold text-[10px]">Fed<span class="text-[#FF6600]">Ex</span></span>
+                      <span class="text-purple-100">Shipping &middot; Tracking &middot; Design &amp; Print &middot; Support</span>
+                      <span class="font-semibold">Log In</span>
+                    </div>
+
+                    <!-- Hero Headline, 3 Action Cards & Tracking Bar -->
+                    <div class="p-2.5 bg-gradient-to-r from-lime-300 via-green-300 to-fuchsia-700 text-center space-y-2">
+                      <p class="font-display font-bold text-[11px] text-slate-900">
+                        Ship, manage, track, deliver
+                      </p>
+                      <div class="grid grid-cols-3 gap-1.5 max-w-[220px] mx-auto text-[7px] font-bold">
+                        <div class="bg-white text-slate-800 py-1.5 px-1 rounded-xs shadow-2xs">RATE &amp; SHIP</div>
+                        <div class="bg-[#4D148C] text-white py-1.5 px-1 rounded-xs shadow-2xs">TRACK</div>
+                        <div class="bg-white text-slate-800 py-1.5 px-1 rounded-xs shadow-2xs">LOCATIONS</div>
+                      </div>
+                      <div class="flex max-w-[235px] mx-auto rounded-xs overflow-hidden shadow-2xs">
+                        <span class="flex-1 bg-white text-slate-500 text-[7px] font-semibold py-1 px-2 text-left">TRACKING ID</span>
+                        <span class="bg-[#FF6600] text-white text-[7px] font-extrabold px-2.5 py-1">TRACK</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3.5 border-t border-slate-100 space-y-2">
+                <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Sample 3: FedEx</p>
+                <div class="flex gap-2">
+                  <button type="button" data-guess="good" class="classify-btn flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold border border-teal-300 bg-brand-tealSoft text-brand-tealDark hover:bg-brand-teal hover:text-white transition">
+                    Good Layout
+                  </button>
+                  <button type="button" data-guess="bad" class="classify-btn flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold border border-rose-200 bg-brand-coralSoft text-brand-coral hover:bg-brand-coral hover:text-white transition">
+                    Bad Layout
+                  </button>
+                </div>
+                <p class="classify-feedback hidden text-[11px] font-medium px-2.5 py-1.5 rounded-lg"></p>
+              </div>
+            </div>
+
+            <!-- SAMPLE 4: THE WORLD'S WORST WEBSITE EVER! (BAD LAYOUT) -->
+            <div data-sample-id="worst" class="layout-card rounded-xl bg-white text-ink-primary border border-slate-200 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="bg-[#DDDDF2] p-2.5">
+                  <div class="rounded-md overflow-hidden border border-slate-400 bg-gradient-to-b from-amber-200 via-rose-200 to-sky-200 p-1.5 space-y-1">
+                    <!-- Patchwork Title Banner -->
+                    <div class="bg-rose-100 border-2 border-purple-800 px-2 py-1 text-center">
+                      <p class="font-serif font-extrabold text-[9px] text-slate-950">
+                        The <span class="bg-red-600 text-white px-0.5">w</span><span class="bg-red-600 text-white px-0.5">o</span><span class="bg-red-600 text-white px-0.5">r</span><span class="bg-red-600 text-white px-0.5">s</span><span class="bg-red-600 text-white px-0.5">t</span> Website Ever!
+                      </p>
+                      <p class="text-[6px] font-bold text-slate-800">COMING SOON: An even worse site!</p>
+                    </div>
+
+                    <!-- Cluttered Stats, Neon Box & Dotted Box -->
+                    <div class="grid grid-cols-12 gap-1 text-[7px]">
+                      <div class="col-span-4 bg-stone-700 text-white p-1 font-mono">
+                        <p class="font-bold text-[6px]">Traffic Stats</p>
+                        <p class="text-xs font-extrabold leading-tight">999</p>
+                      </div>
+                      <div class="col-span-4 bg-yellow-300 border border-red-600 p-1">
+                        <p class="font-extrabold text-fuchsia-700 text-[7px]">The World&rsquo;s Worst Website</p>
+                        <p class="text-[6px] text-lime-800 font-bold">Under construction! =)</p>
+                      </div>
+                      <div class="col-span-4 border-2 border-dotted border-purple-800 bg-white/70 p-1 text-[6px] text-purple-950 font-semibold">
+                        Extra box &amp; links
+                      </div>
+                    </div>
+
+                    <!-- Loud Menu & What's New Strip -->
+                    <div class="bg-red-600 text-yellow-200 px-2 py-0.5 text-[7px] font-extrabold flex justify-between">
+                      <span>MAIN MENU</span>
+                      <span class="underline text-blue-200">LINKS</span>
+                    </div>
+                    <div class="bg-amber-100 border border-amber-500 px-1.5 py-0.5 text-[6px] font-bold text-slate-900 flex items-center justify-between">
+                      <span class="bg-amber-400 px-1 font-black">WHAT&rsquo;S NEW</span>
+                      <span class="truncate">Crowded retro text &amp; clashing colors</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3.5 border-t border-slate-100 space-y-2">
+                <p class="font-display font-bold text-xs sm:text-sm text-brand-tealDark">Sample 4: &ldquo;The World&rsquo;s Worst Website Ever!&rdquo;</p>
+                <div class="flex gap-2">
+                  <button type="button" data-guess="good" class="classify-btn flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold border border-teal-300 bg-brand-tealSoft text-brand-tealDark hover:bg-brand-teal hover:text-white transition">
+                    Good Layout
+                  </button>
+                  <button type="button" data-guess="bad" class="classify-btn flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold border border-rose-200 bg-brand-coralSoft text-brand-coral hover:bg-brand-coral hover:text-white transition">
+                    Bad Layout
+                  </button>
+                </div>
+                <p class="classify-feedback hidden text-[11px] font-medium px-2.5 py-1.5 rounded-lg"></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Step 2: Identify Which Design Principles Are Applied or Missing -->
+        <div class="rounded-xl bg-white text-ink-primary p-4 sm:p-5 space-y-4 border border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-brand-teal">
+                Step 2 — Principle Audit
+              </p>
+              <h4 class="font-display text-base font-bold text-brand-tealDark">
+                Identify Which Design Principles Are Applied or Missing
+              </h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Choose sample for principle audit">
+              <button type="button" data-audit="airbnb" class="audit-tab px-3 py-1 rounded-lg text-xs font-semibold bg-brand-teal text-white transition">Airbnb</button>
+              <button type="button" data-audit="roadside" class="audit-tab px-3 py-1 rounded-lg text-xs font-semibold bg-surface-subtle text-ink-secondary border border-slate-200 transition">RoadsideAmerica</button>
+              <button type="button" data-audit="fedex" class="audit-tab px-3 py-1 rounded-lg text-xs font-semibold bg-surface-subtle text-ink-secondary border border-slate-200 transition">FedEx</button>
+              <button type="button" data-audit="worst" class="audit-tab px-3 py-1 rounded-lg text-xs font-semibold bg-surface-subtle text-ink-secondary border border-slate-200 transition">Worst Website</button>
+            </div>
+          </div>
+
+          <p id="audit-prompt" class="text-xs sm:text-sm text-ink-secondary">
+            Mark each principle below as Applied or Missing for the selected sample webpage.
+          </p>
+
+          <div id="audit-items" class="space-y-2"></div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button id="audit-check-btn" type="button" class="px-4 py-2 rounded-xl bg-brand-teal text-white text-xs font-semibold hover:bg-brand-tealDark transition">
+              Check Principle Audit
+            </button>
+            <button id="audit-reset-btn" type="button" class="px-3.5 py-2 rounded-xl bg-surface-subtle text-ink-secondary border border-slate-200 text-xs font-semibold hover:bg-slate-200/70 transition">
+              Clear
+            </button>
+          </div>
+
+          <div id="audit-result" class="hidden rounded-xl p-3.5 text-xs leading-relaxed border"></div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- PARTICIPATION ACTIVITY #1 + SAMPLE OUTPUT CARD                      -->
+      <!-- =================================================================== -->
+      <article id="student-activity" aria-labelledby="activity-heading" class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-md bg-brand-teal text-white font-bold text-xs flex items-center justify-center shrink-0">
+              &#10003;
+            </span>
+            <h3 id="activity-heading" class="font-display text-base sm:text-lg font-extrabold text-brand-tealDark uppercase tracking-wide">
+              PARTICIPATION ACTIVITY #1:
+            </h3>
+          </div>
+          <span id="activity-checklist-count" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-brand-tealSoft text-brand-tealDark self-start sm:self-auto">
+            0 / 5 Checked
+          </span>
+        </div>
+
+        <!-- Boxed Task Prompt -->
+        <div class="rounded-xl border-2 border-slate-800 bg-surface-subtle/60 p-4 sm:p-5 space-y-2 text-xs sm:text-sm text-ink-primary">
+          <p class="font-bold uppercase tracking-wide text-brand-tealDark">
+            PARTICIPATION ACTIVITY #1:
+          </p>
+          <p class="leading-relaxed">
+            Create a simple student profile design in Figma using text and shapes. Apply alignment, contrast, hierarchy, consistency, and white space.
+          </p>
+          <p class="text-ink-secondary">
+            <strong class="text-ink-primary">Objective:</strong> To apply basic design principles when creating a simple digital layout.
+          </p>
+        </div>
+
+        <!-- Sample Output Preview Card -->
+        <div class="rounded-xl bg-surface-subtle border border-slate-200/90 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-teal">Sample Output</span>
+              <h4 class="font-display text-sm sm:text-base font-bold text-brand-tealDark">
+                Reference Student Profile Layouts in Figma
+              </h4>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-sample-out="classic" class="sample-out-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-teal text-white transition">
+                Sample 1: Card Grid
+              </button>
+              <button type="button" data-sample-out="sidebar" class="sample-out-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-slate-200 hover:bg-slate-100 transition">
+                Sample 2: Left Badge
+              </button>
+              <button type="button" data-sample-out="banner" class="sample-out-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-slate-200 hover:bg-slate-100 transition">
+                Sample 3: Header Strip
+              </button>
+              <button id="toggle-profile-callouts" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition">
+                Show Principle Callouts
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white border border-slate-200 p-4 sm:p-5 max-w-2xl mx-auto space-y-4">
+            <!-- Sample Output 1: Card Grid -->
+            <div data-sample-panel="classic" class="sample-out-panel space-y-4">
+              <div data-pcall="alignment hierarchy contrast" class="profile-zone flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-100 rounded-lg p-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-full bg-brand-teal text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">
+                    MC
+                  </div>
+                  <div>
+                    <p class="font-display font-bold text-sm sm:text-base text-brand-tealDark">Mara C. Santos</p>
+                    <p class="text-xs text-ink-secondary">Grade 8 &middot; St. Lorenzo Ruiz &middot; ICT 8</p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-brand-tealSoft text-brand-tealDark text-[11px] font-bold self-start sm:self-auto">
+                  Student Profile
+                </span>
+              </div>
+
+              <div data-pcall="repetition consistency whitespace" class="profile-zone grid sm:grid-cols-2 gap-3 rounded-lg p-1">
+                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-brand-teal">About &amp; Interests</p>
+                  <p class="text-xs text-ink-secondary leading-relaxed">
+                    Enjoys UI design in Figma, organizing layers cleanly, and making simple digital layouts.
+                  </p>
+                </div>
+                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-brand-teal">Favorite Tools &amp; Focus</p>
+                  <p class="text-xs text-ink-secondary leading-relaxed">
+                    Frame Tool, Shape Tools, Type Tool &middot; Focus on Alignment &amp; White Space.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sample Output 2: Left Badge & Stacked Details -->
+            <div data-sample-panel="sidebar" class="sample-out-panel hidden grid sm:grid-cols-12 gap-3.5 items-stretch">
+              <div data-pcall="contrast hierarchy balance" class="profile-zone sm:col-span-5 rounded-xl bg-brand-tealDark text-white p-4 flex flex-col justify-between space-y-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-900 font-display font-extrabold text-sm flex items-center justify-center shrink-0">
+                    JL
+                  </div>
+                  <div>
+                    <p class="font-display font-bold text-sm leading-tight">Joaquin L. Reyes</p>
+                    <p class="text-[11px] text-teal-200">Grade 8 &middot; ICT 8</p>
+                  </div>
+                </div>
+                <p class="text-[11px] text-teal-100/90 leading-relaxed">
+                  Goal: Clean frames, clear hierarchy, and readable contrast.
+                </p>
+              </div>
+
+              <div data-pcall="alignment repetition consistency whitespace" class="profile-zone sm:col-span-7 space-y-2.5 rounded-lg p-1">
+                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-brand-teal">About Me</p>
+                  <p class="text-xs text-ink-secondary leading-relaxed">
+                    Loves sketching wireframes and aligning shapes evenly on a Figma frame.
+                  </p>
+                </div>
+                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-brand-teal">Tools Used</p>
+                  <p class="text-xs text-ink-secondary leading-relaxed">
+                    Select Tool, Shape Tools &amp; Type Tool with consistent 12px spacing.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sample Output 3: Header Strip & 3-Column Summary -->
+            <div data-sample-panel="banner" class="sample-out-panel hidden space-y-3.5">
+              <div data-pcall="hierarchy contrast alignment" class="profile-zone rounded-xl bg-surface-subtle border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-lg bg-brand-teal text-white font-display font-bold text-xs flex items-center justify-center shrink-0">
+                    CM
+                  </div>
+                  <div>
+                    <p class="font-display font-bold text-sm text-brand-tealDark">Chloe M. Cruz</p>
+                    <p class="text-[11px] text-ink-secondary">Grade 8 &middot; Section ICT 8</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-semibold">
+                  Profile Frame
+                </span>
+              </div>
+
+              <div data-pcall="repetition consistency proximity whitespace" class="profile-zone grid sm:grid-cols-3 gap-2.5 rounded-lg p-1">
+                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
+                  <p class="text-[11px] font-bold text-brand-tealDark">Hobby</p>
+                  <p class="text-xs text-ink-secondary leading-relaxed">Digital posters &amp; icons.</p>
+                </div>
+                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
+                  <p class="text-[11px] font-bold text-brand-tealDark">Principle</p>
+                  <p class="text-xs text-ink-secondary leading-relaxed">White space &amp; alignment.</p>
+                </div>
+                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
+                  <p class="text-[11px] font-bold text-brand-tealDark">Next Step</p>
+                  <p class="text-xs text-ink-secondary leading-relaxed">Name layers &amp; groups.</p>
+                </div>
+              </div>
+            </div>
+
+            <p id="profile-callout-note" class="hidden rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950">
+              <strong>Applied Principles:</strong> <em>Hierarchy</em> makes the student&rsquo;s name stand out first; <em>Alignment &amp; Contrast</em> keep text crisp against light or dark blocks; <em>Consistency &amp; Proximity</em> group related info cleanly; and <em>White Space</em> gives every block room to breathe.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Checklist for Student Profile Design -->
+        <div id="activity-checklist" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-subtle border border-slate-200/80 cursor-pointer">
+            <input type="checkbox" class="activity-chk w-4 h-4 accent-brand-teal rounded" />
+            <span><strong class="text-brand-tealDark">Alignment:</strong> Text &amp; shapes line up neatly.</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-subtle border border-slate-200/80 cursor-pointer">
+            <input type="checkbox" class="activity-chk w-4 h-4 accent-brand-teal rounded" />
+            <span><strong class="text-brand-tealDark">Contrast:</strong> Text stands out clearly.</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-subtle border border-slate-200/80 cursor-pointer">
+            <input type="checkbox" class="activity-chk w-4 h-4 accent-brand-teal rounded" />
+            <span><strong class="text-brand-tealDark">Hierarchy:</strong> Name &amp; title lead clearly.</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-subtle border border-slate-200/80 cursor-pointer">
+            <input type="checkbox" class="activity-chk w-4 h-4 accent-brand-teal rounded" />
+            <span><strong class="text-brand-tealDark">Consistency:</strong> Uniform shapes &amp; styles.</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-subtle border border-slate-200/80 cursor-pointer sm:col-span-2 lg:col-span-2">
+            <input type="checkbox" class="activity-chk w-4 h-4 accent-brand-teal rounded" />
+            <span><strong class="text-brand-tealDark">White Space:</strong> Comfortable open space around elements for readability.</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- WRAP-UP AND CONCLUSIONS + DARB CARD                                 -->
+      <!-- =================================================================== -->
+      <article aria-labelledby="wrapup-heading" class="bg-white rounded-2xl border border-slate-200/90 shadow-sheet p-5 sm:p-6 space-y-5">
+        <div class="grid lg:grid-cols-12 gap-5 items-start">
+          <!-- Wrap-up and Conclusions -->
+          <div class="lg:col-span-7 space-y-3">
+            <h3 id="wrapup-heading" class="font-display text-base sm:text-lg font-bold text-brand-tealDark">
+              Wrap-up and Conclusions
+            </h3>
+            <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+              Recap the important concepts and ask students to share one key learning from the lesson.
+            </p>
+
+            <div class="rounded-xl bg-surface-subtle border border-slate-200/80 p-4 space-y-2">
+              <label for="key-learning-input" class="block text-xs font-bold text-brand-tealDark">
+                Share One Key Learning
+              </label>
+              <textarea id="key-learning-input" rows="2" placeholder="Write one takeaway from today's lesson on Figma or basic design principles..." class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-ink-primary focus:outline-none focus:ring-2 focus:ring-brand-teal"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <button id="save-learning-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-brand-teal text-white text-xs font-semibold hover:bg-brand-tealDark transition">
+                    Save Takeaway
+                  </button>
+                  <button id="clear-learning-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white text-ink-secondary border border-slate-200 text-xs font-medium hover:bg-slate-50 transition">
+                    Clear
+                  </button>
+                </div>
+                <span id="learning-status" class="text-xs font-medium text-brand-tealDark"></span>
+              </div>
+              <div id="saved-learning-display" class="hidden rounded-lg bg-white border border-teal-200 p-2.5 text-xs text-ink-primary"></div>
+            </div>
+          </div>
+
+          <!-- DARB -->
+          <div class="lg:col-span-5 rounded-xl bg-surface-subtle border border-slate-200/80 p-4 sm:p-5 space-y-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Next Meeting Preparation</span>
+            <h4 class="font-display text-base font-bold text-brand-tealDark">
+              DARB
+            </h4>
+            <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+              Practice navigating Figma and using the basic tools. Prepare for the next meeting on <strong class="text-ink-primary">grids</strong>, <strong class="text-ink-primary">layouts</strong>, <strong class="text-ink-primary">colors</strong>, <strong class="text-ink-primary">typography</strong>, and <strong class="text-ink-primary">wireframes</strong>.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-semibold text-brand-tealDark">
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200">Grids</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200">Layouts</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200">Colors</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200">Typography</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200">Wireframes</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="bg-white border-t border-slate-200/90 mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted">
+      <p class="font-medium text-brand-tealDark">
+        ICT 8 &middot; Navigating Figma: Basic Design Principles (Week 1)
+      </p>
+      <p>Junior High School Lesson &amp; Lab Guide</p>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    (function () {
+      // 1. Mobile Navigation Drawer & Reading Progress Bar
+      const mobileToggle = document.getElementById('mobile-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      const progressBar = document.getElementById('reading-progress');
+
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', function () {
+          const isOpen = !mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden', isOpen);
+          mobileToggle.setAttribute('aria-expanded', String(!isOpen));
+          if (iconOpen) iconOpen.classList.toggle('hidden', !isOpen);
+          if (iconClose) iconClose.classList.toggle('hidden', isOpen);
+        });
+
+        mobileDrawer.querySelectorAll('.drawer-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.add('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            if (iconOpen) iconOpen.classList.remove('hidden');
+            if (iconClose) iconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!progressBar) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+      }, { passive: true });
+
+      // 2. Interactive Dark-Mode Figma Interface Explorer (Part I, D & E)
+      const uiParts = {
+        'menu': {
+          badge: 'Left Rail & Menu',
+          title: 'Menu / Hamburger Menu',
+          desc: 'Provides access to preferences, plugins, libraries, account settings, and customization options.',
+          tip: 'Open the menu or File icon on the left rail to access settings, plugins, and libraries.'
+        },
+        'toolbar': {
+          badge: 'Workspace Toolbar',
+          title: 'Toolbar',
+          desc: 'Contains tools for selecting, creating frames, drawing shapes, using the Pen/Pencil tools, adding text, and commenting.',
+          tip: 'Use the bottom floating toolbar to pick tools as you build your layout.'
+        },
+        'select-tool': {
+          badge: 'Essential Toolbar Tool',
+          title: 'Select Tool',
+          desc: 'Includes Move and Scale options to select, move, and resize frames, shapes, and text.',
+          tip: 'Active in blue (#0D99FF) by default for moving and scaling elements.'
+        },
+        'frame-tool': {
+          badge: 'Essential Toolbar Tool',
+          title: 'Frame Tool',
+          desc: 'Creates artboards or frames using custom dimensions or preset device sizes; the Slice tool can specify an area for export.',
+          tip: 'Frame 1 is shown on the canvas with an 800 × 300 blue dimension label.'
+        },
+        'shape-tool': {
+          badge: 'Essential Toolbar Tool',
+          title: 'Shape Tools',
+          desc: 'Create basic predefined shapes such as rectangles, lines, or ellipses.',
+          tip: 'Use Shape Tools for cards, avatars, and buttons in your student profile design.'
+        },
+        'pen-tool': {
+          badge: 'Essential Toolbar Tool',
+          title: 'Pen Tool',
+          desc: 'Creates custom vector shapes using anchor points; the Pencil tool is available in its dropdown.',
+          tip: 'Use the Pen Tool for anchor-point paths and the Pencil tool in its dropdown for freehand drawing.'
+        },
+        'type-tool': {
+          badge: 'Essential Toolbar Tool',
+          title: 'Type Tool',
+          desc: 'Adds text elements to a design.',
+          tip: 'Add headings and labels with the Type Tool, then refine size and contrast in the Properties Panel.'
+        },
+        'comment-tool': {
+          badge: 'Essential Toolbar Tool',
+          title: 'Comment Tool',
+          desc: 'Adds, views, and replies to comments in the design file.',
+          tip: 'Leave feedback or questions directly on a frame using the Comment Tool.'
+        },
+        'project-name': {
+          badge: 'Top-Left File Header',
+          title: 'Project Name',
+          desc: 'Identifies the current design file.',
+          tip: 'Shows "Untitled" in Drafts—give your file a clear name for your ICT 8 activity.'
+        },
+        'layers': {
+          badge: 'Left Sidebar',
+          title: 'Layers Panel',
+          desc: 'Displays and organizes the objects and layers in the design.',
+          tip: '"# Frame 1" is selected in the Layers tree so you can track every object.'
+        },
+        'properties': {
+          badge: 'Right Sidebar',
+          title: 'Properties Panel',
+          desc: 'Displays settings and properties for the selected object.',
+          tip: 'Adjust position, dimensions, and fill colors for whichever object is selected.'
+        },
+        'collaboration': {
+          badge: 'Top-Right Bar',
+          title: 'Collaboration',
+          desc: 'Provides access to collaborators and shared-work features.',
+          tip: 'See who is collaborating in the file and manage shared work.'
+        },
+        'play-view': {
+          badge: 'Top-Right Bar',
+          title: 'Play / View',
+          desc: 'Previews the design or prototype.',
+          tip: 'Use Play / View to preview your design or prototype cleanly.'
+        },
+        'share': {
+          badge: 'Top-Right Bar',
+          title: 'Share Button',
+          desc: 'Allows the design file to be shared with others.',
+          tip: 'Click Share when you want to share your design file with others.'
+        }
+      };
+
+      const uiBadge = document.getElementById('ui-detail-badge');
+      const uiTitle = document.getElementById('ui-detail-title');
+      const uiDesc = document.getElementById('ui-detail-desc');
+      const uiTip = document.getElementById('ui-detail-tip');
+      const uiHotspots = document.querySelectorAll('.figma-hot[data-ui-part]');
+
+      uiHotspots.forEach(function (el) {
+        el.addEventListener('click', function (evt) {
+          evt.stopPropagation();
+          const key = el.getAttribute('data-ui-part');
+          const data = uiParts[key];
+          if (!data) return;
+
+          uiHotspots.forEach(function (item) {
+            item.classList.remove('figma-hot-selected');
+          });
+          el.classList.add('figma-hot-selected');
+
+          if (uiBadge) uiBadge.textContent = data.badge;
+          if (uiTitle) uiTitle.textContent = data.title;
+          if (uiDesc) uiDesc.textContent = data.desc;
+          if (uiTip) uiTip.textContent = data.tip;
+        });
+      });
+
+      const btnModeArtboard = document.getElementById('canvas-mode-artboard');
+      const btnModeProfile = document.getElementById('canvas-mode-profile');
+      const viewArtboard = document.getElementById('frame-view-artboard');
+      const viewProfile = document.getElementById('frame-view-profile');
+
+      if (btnModeArtboard && btnModeProfile && viewArtboard && viewProfile) {
+        btnModeArtboard.addEventListener('click', function () {
+          viewArtboard.classList.remove('hidden');
+          viewProfile.classList.add('hidden');
+          btnModeArtboard.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-brand-teal text-white transition';
+          btnModeProfile.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-surface-subtle text-ink-secondary border border-slate-200 hover:bg-slate-200/70 transition';
+        });
+
+        btnModeProfile.addEventListener('click', function () {
+          viewProfile.classList.remove('hidden');
+          viewArtboard.classList.add('hidden');
+          btnModeProfile.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-brand-teal text-white transition';
+          btnModeArtboard.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-surface-subtle text-ink-secondary border border-slate-200 hover:bg-slate-200/70 transition';
+        });
+      }
+
+      // 3. Participation Check (Part I)
+      const p1Container = document.getElementById('p1-questions');
+      const p1Score = document.getElementById('p1-score');
+      const p1Reset = document.getElementById('p1-reset');
+      const p1CorrectSet = new Set();
+
+      function refreshP1Score() {
+        if (p1Score) p1Score.textContent = p1CorrectSet.size + ' / 4 Correct';
+      }
+
+      if (p1Container) {
+        p1Container.querySelectorAll('[data-q]').forEach(function (card) {
+          const qId = card.getAttribute('data-q');
+          const opts = card.querySelectorAll('.p1-opt');
+          const feedback = card.querySelector('.p1-feedback');
+
+          opts.forEach(function (opt) {
+            opt.addEventListener('click', function () {
+              const isRight = opt.getAttribute('data-correct') === 'true';
+              const msg = opt.getAttribute('data-msg');
+
+              opts.forEach(function (o) {
+                o.classList.remove(
+                  'bg-brand-teal', 'text-white', 'border-brand-teal', 'font-semibold',
+                  'bg-brand-coralSoft', 'text-brand-coral', 'border-rose-200'
+                );
+                o.classList.add('bg-white', 'border-slate-200');
+              });
+
+              feedback.classList.remove('hidden', 'bg-brand-tealSoft', 'text-brand-tealDark', 'bg-brand-coralSoft', 'text-brand-coral');
+
+              if (isRight) {
+                opt.classList.remove('bg-white', 'border-slate-200');
+                opt.classList.add('bg-brand-teal', 'text-white', 'border-brand-teal', 'font-semibold');
+                feedback.classList.add('bg-brand-tealSoft', 'text-brand-tealDark');
+                p1CorrectSet.add(qId);
+              } else {
+                opt.classList.remove('bg-white', 'border-slate-200');
+                opt.classList.add('bg-brand-coralSoft', 'text-brand-coral', 'border-rose-200');
+                feedback.classList.add('bg-brand-coralSoft', 'text-brand-coral');
+                p1CorrectSet.delete(qId);
+              }
+
+              feedback.textContent = msg;
+              refreshP1Score();
+            });
+          });
+        });
+      }
+
+      if (p1Reset && p1Container) {
+        p1Reset.addEventListener('click', function () {
+          p1CorrectSet.clear();
+          refreshP1Score();
+          p1Container.querySelectorAll('.p1-opt').forEach(function (o) {
+            o.classList.remove(
+              'bg-brand-teal', 'text-white', 'border-brand-teal', 'font-semibold',
+              'bg-brand-coralSoft', 'text-brand-coral', 'border-rose-200'
+            );
+            o.classList.add('bg-white', 'border-slate-200');
+          });
+          p1Container.querySelectorAll('.p1-feedback').forEach(function (fb) {
+            fb.textContent = '';
+            fb.classList.add('hidden');
+          });
+        });
+      }
+
+      // 4. Good vs. Bad Webpage Samples Filter
+      const sampleNotes = {
+        all: {
+          good: 'Clear headings, aligned navigation and cards, strong contrast, consistent styling, grouped related items, and generous white space.',
+          bad: 'Cramped text with little white space, weak contrast, uneven placement, inconsistent styles, and competing details.'
+        },
+        balance: {
+          good: 'Visual weight is evenly distributed across the layout.',
+          bad: 'Uneven visual weight makes parts of the page feel lopsided.'
+        },
+        alignment: {
+          good: 'Elements line up cleanly along shared edges.',
+          bad: 'Elements sit out of alignment or are shifted unevenly.'
+        },
+        contrast: {
+          good: 'Strong contrast makes important text and buttons stand out clearly.',
+          bad: 'Low contrast makes text hard to read against its background.'
+        },
+        repetition: {
+          good: 'Consistent card styles and spacing repeat across the design.',
+          bad: 'Mismatched shapes and styles break visual consistency.'
+        },
+        proximity: {
+          good: 'Related items and descriptions stay close together.',
+          bad: 'Related details are separated from the items they describe.'
+        },
+        hierarchy: {
+          good: 'Headings clearly show what is most important first.',
+          bad: 'Unclear sizing makes it hard to tell main points from details.'
+        },
+        whitespace: {
+          good: 'Open space around elements improves clarity and readability.',
+          bad: 'Tightly packed elements crowd the screen and reduce readability.'
+        },
+        simplicity: {
+          good: 'Focused elements keep the layout easy to understand.',
+          bad: 'Extra clutter and unnecessary elements distract the user.'
+        }
+      };
+
+      const filterBtns = document.querySelectorAll('.p-filter-btn[data-p]');
+      const compZones = document.querySelectorAll('.comp-zone');
+      const noteGood = document.getElementById('note-good');
+      const noteBad = document.getElementById('note-bad');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const selected = btn.getAttribute('data-p');
+          const info = sampleNotes[selected] || sampleNotes.all;
+
+          filterBtns.forEach(function (b) {
+            b.classList.remove('bg-brand-teal', 'text-white');
+            b.classList.add('bg-surface-subtle', 'text-ink-secondary', 'border', 'border-slate-200');
+          });
+          btn.classList.remove('bg-surface-subtle', 'text-ink-secondary', 'border', 'border-slate-200');
+          btn.classList.add('bg-brand-teal', 'text-white');
+
+          if (noteGood) noteGood.textContent = info.good;
+          if (noteBad) noteBad.textContent = info.bad;
+
+          compZones.forEach(function (zone) {
+            const list = (zone.getAttribute('data-zone') || '').split(' ');
+            zone.classList.remove('sample-zone-highlight', 'sample-zone-dim');
+            if (selected !== 'all') {
+              if (list.includes(selected)) {
+                zone.classList.add('sample-zone-highlight');
+              } else {
+                zone.classList.add('sample-zone-dim');
+              }
+            }
+          });
+        });
+      });
+
+      // 5. Dark Spotlight Card: Step 1 Good vs. Bad Layout Classification
+      const layoutAnswers = {
+        airbnb: {
+          correct: 'good',
+          goodMsg: 'Good Layout! Airbnb uses clean card alignment, consistent grid spacing, clear categories, and generous white space.',
+          badMsg: 'Not quite—Airbnb is a Good Layout because its listing cards, categories, and white space are neatly organized.'
+        },
+        roadside: {
+          correct: 'bad',
+          goodMsg: 'Not quite—RoadsideAmerica.com is a Bad Layout due to crowded columns, dense links, and competing sidebars.',
+          badMsg: 'Bad Layout! RoadsideAmerica.com feels crowded with dense text blocks, sidebars, and competing links.'
+        },
+        fedex: {
+          correct: 'good',
+          goodMsg: 'Good Layout! FedEx has a clear headline hierarchy, distinct action cards, high-contrast buttons, and balanced spacing.',
+          badMsg: 'Not quite—FedEx is a Good Layout with strong contrast, clear hierarchy, and focused actions.'
+        },
+        worst: {
+          correct: 'bad',
+          goodMsg: 'Not quite—"The World\'s Worst Website Ever!" is a Bad Layout designed with clashing colors, cramped text, and poor contrast.',
+          badMsg: 'Bad Layout! It intentionally breaks design principles with clashing colors, poor contrast, and cluttered elements.'
+        }
+      };
+
+      const layoutScoreBadge = document.getElementById('layout-score-badge');
+      const classifiedCorrectly = new Set();
+
+      function refreshLayoutBadge() {
+        if (layoutScoreBadge) {
+          layoutScoreBadge.textContent = classifiedCorrectly.size + ' / 4 Classified';
+        }
+      }
+
+      document.querySelectorAll('.layout-card[data-sample-id]').forEach(function (card) {
+        const sampleId = card.getAttribute('data-sample-id');
+        const info = layoutAnswers[sampleId];
+        const btns = card.querySelectorAll('.classify-btn');
+        const fb = card.querySelector('.classify-feedback');
+        if (!info || !fb) return;
+
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const guess = btn.getAttribute('data-guess');
+            const isCorrect = guess === info.correct;
+
+            fb.classList.remove('hidden', 'bg-brand-tealSoft', 'text-brand-tealDark', 'bg-brand-coralSoft', 'text-brand-coral');
+            if (isCorrect) {
+              fb.classList.add('bg-brand-tealSoft', 'text-brand-tealDark');
+              fb.textContent = info.goodMsg;
+              classifiedCorrectly.add(sampleId);
+            } else {
+              fb.classList.add('bg-brand-coralSoft', 'text-brand-coral');
+              fb.textContent = info.badMsg;
+              classifiedCorrectly.delete(sampleId);
+            }
+            refreshLayoutBadge();
+          });
+        });
+      });
+
+      // 6. Dark Spotlight Card: Step 2 Principle Audit (Applied vs. Missing)
+      const auditData = {
+        airbnb: {
+          title: 'Airbnb Layout',
+          prompt: 'Identify which design principles are Applied or Missing in the Airbnb sample layout.',
+          checks: [
+            { name: 'Alignment & Repetition', answer: 'applied', note: 'Applied: Listing cards align in rows with consistent image ratios and text spacing.' },
+            { name: 'White Space', answer: 'applied', note: 'Applied: Clean gaps around cards and headers keep the page easy to scan.' },
+            { name: 'Simplicity', answer: 'applied', note: 'Applied: Search bar, category icons, and listing cards stay focused and clear.' }
+          ],
+          passMessage: 'Airbnb applies Alignment, Repetition, White Space, and Simplicity cleanly.'
+        },
+        roadside: {
+          title: 'RoadsideAmerica.com Layout',
+          prompt: 'Identify which design principles are Applied or Missing in the RoadsideAmerica.com sample layout.',
+          checks: [
+            { name: 'White Space', answer: 'missing', note: 'Missing: Tightly packed columns and lists leave very little breathing room.' },
+            { name: 'Simplicity', answer: 'missing', note: 'Missing: Multiple sidebars, links, and menus crowd the screen at once.' },
+            { name: 'Proximity', answer: 'missing', note: 'Missing: Dense text links and side panels compete for attention.' }
+          ],
+          passMessage: 'RoadsideAmerica.com is missing White Space, Simplicity, and clear Proximity.'
+        },
+        fedex: {
+          title: 'FedEx Layout',
+          prompt: 'Identify which design principles are Applied or Missing in the FedEx sample layout.',
+          checks: [
+            { name: 'Hierarchy', answer: 'applied', note: 'Applied: The main headline leads clearly above the action cards and tracking bar.' },
+            { name: 'Contrast', answer: 'applied', note: 'Applied: High-contrast buttons and labels stand out clearly.' },
+            { name: 'Balance', answer: 'applied', note: 'Applied: The three action cards and tracking bar sit in a balanced center layout.' }
+          ],
+          passMessage: 'FedEx demonstrates strong Hierarchy, Contrast, and Balance.'
+        },
+        worst: {
+          title: '“The World’s Worst Website Ever!” Layout',
+          prompt: 'Identify which design principles are Applied or Missing in “The World’s Worst Website Ever!” sample.',
+          checks: [
+            { name: 'Contrast', answer: 'missing', note: 'Missing: Clashing bright colors and low-contrast combinations hurt legibility.' },
+            { name: 'Consistency', answer: 'missing', note: 'Missing: Styles, boxes, and text treatments vary unpredictably.' },
+            { name: 'Simplicity', answer: 'missing', note: 'Missing: Cluttered blocks and extra elements overwhelm the viewer.' }
+          ],
+          passMessage: '“The World’s Worst Website Ever!” is missing Contrast, Consistency, and Simplicity.'
+        }
+      };
+
+      let currentAudit = 'airbnb';
+      const auditSelections = { airbnb: {}, fedex: {}, roadside: {}, worst: {} };
+
+      const auditTabs = document.querySelectorAll('.audit-tab[data-audit]');
+      const auditPrompt = document.getElementById('audit-prompt');
+      const auditItems = document.getElementById('audit-items');
+      const auditCheckBtn = document.getElementById('audit-check-btn');
+      const auditResetBtn = document.getElementById('audit-reset-btn');
+      const auditResult = document.getElementById('audit-result');
+
+      function renderAudit(key, showNotes) {
+        const item = auditData[key];
+        if (!item) return;
+        currentAudit = key;
+
+        auditTabs.forEach(function (tab) {
+          const active = tab.getAttribute('data-audit') === key;
+          tab.classList.remove('bg-brand-teal', 'text-white', 'bg-surface-subtle', 'text-ink-secondary', 'border', 'border-slate-200');
+          if (active) {
+            tab.classList.add('bg-brand-teal', 'text-white');
+          } else {
+            tab.classList.add('bg-surface-subtle', 'text-ink-secondary', 'border', 'border-slate-200');
+          }
+        });
+
+        if (auditPrompt) auditPrompt.textContent = item.prompt;
+
+        const chosenMap = auditSelections[key] || {};
+        if (auditItems) {
+          auditItems.innerHTML = '';
+          item.checks.forEach(function (c) {
+            const val = chosenMap[c.name] || '';
+            const row = document.createElement('div');
+            row.className = 'p-3 rounded-xl bg-surface-subtle border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+
+            const left = document.createElement('div');
+            const nameEl = document.createElement('p');
+            nameEl.className = 'text-xs sm:text-sm font-bold text-brand-tealDark';
+            nameEl.textContent = c.name;
+            const noteEl = document.createElement('p');
+            noteEl.className = 'text-xs text-ink-secondary mt-0.5';
+            noteEl.textContent = showNotes ? c.note : 'Select Applied or Missing';
+            left.appendChild(nameEl);
+            left.appendChild(noteEl);
+
+            const right = document.createElement('div');
+            right.className = 'flex items-center gap-2 shrink-0';
+
+            const btnApplied = document.createElement('button');
+            btnApplied.type = 'button';
+            btnApplied.textContent = 'Applied';
+            btnApplied.className = 'px-3 py-1 rounded-lg text-xs font-semibold border transition ' + (
+              val === 'applied'
+                ? 'bg-brand-teal text-white border-brand-teal'
+                : 'bg-white text-brand-tealDark border-slate-200 hover:bg-brand-tealSoft'
+            );
+            btnApplied.addEventListener('click', function () {
+              auditSelections[key][c.name] = 'applied';
+              renderAudit(key, false);
+            });
+
+            const btnMissing = document.createElement('button');
+            btnMissing.type = 'button';
+            btnMissing.textContent = 'Missing';
+            btnMissing.className = 'px-3 py-1 rounded-lg text-xs font-semibold border transition ' + (
+              val === 'missing'
+                ? 'bg-brand-coral text-white border-brand-coral'
+                : 'bg-white text-brand-coral border-slate-200 hover:bg-brand-coralSoft'
+            );
+            btnMissing.addEventListener('click', function () {
+              auditSelections[key][c.name] = 'missing';
+              renderAudit(key, false);
+            });
+
+            right.appendChild(btnApplied);
+            right.appendChild(btnMissing);
+
+            row.appendChild(left);
+            row.appendChild(right);
+            auditItems.appendChild(row);
+          });
+        }
+
+        if (!showNotes && auditResult) {
+          auditResult.classList.add('hidden');
+          auditResult.textContent = '';
+        }
+      }
+
+      auditTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          renderAudit(tab.getAttribute('data-audit'), false);
+        });
+      });
+
+      if (auditCheckBtn) {
+        auditCheckBtn.addEventListener('click', function () {
+          const item = auditData[currentAudit];
+          if (!item || !auditResult) return;
+
+          const chosenMap = auditSelections[currentAudit] || {};
+          let rightCount = 0;
+
+          item.checks.forEach(function (c) {
+            if (chosenMap[c.name] === c.answer) {
+              rightCount += 1;
+            }
+          });
+
+          renderAudit(currentAudit, true);
+
+          auditResult.classList.remove('hidden', 'bg-brand-tealSoft', 'text-brand-tealDark', 'border-teal-200', 'bg-amber-50', 'text-amber-950', 'border-amber-200');
+          if (rightCount === item.checks.length) {
+            auditResult.classList.add('bg-brand-tealSoft', 'text-brand-tealDark', 'border-teal-200');
+            auditResult.textContent = rightCount + ' / ' + item.checks.length + ' correct! ' + item.passMessage;
+          } else {
+            auditResult.classList.add('bg-amber-50', 'text-amber-950', 'border-amber-200');
+            auditResult.textContent = rightCount + ' / ' + item.checks.length + ' correct so far. Review the notes under each principle and try again.';
+          }
+        });
+      }
+
+      if (auditResetBtn) {
+        auditResetBtn.addEventListener('click', function () {
+          auditSelections[currentAudit] = {};
+          renderAudit(currentAudit, false);
+        });
+      }
+
+      renderAudit('airbnb', false);
+
+      // 7. Sample Output Principle Callouts Toggle & Student Activity Checklist Counter
+      const sampleOutTabs = document.querySelectorAll('.sample-out-tab[data-sample-out]');
+      const sampleOutPanels = document.querySelectorAll('.sample-out-panel[data-sample-panel]');
+      const toggleCalloutsBtn = document.getElementById('toggle-profile-callouts');
+      const profileCalloutNote = document.getElementById('profile-callout-note');
+      const profileZones = document.querySelectorAll('.profile-zone');
+      const profileCallouts = document.querySelectorAll('.profile-callout');
+
+      function setSampleOutputTab(sampleKey) {
+        sampleOutTabs.forEach(function (tab) {
+          const isActive = tab.getAttribute('data-sample-out') === sampleKey;
+          tab.classList.remove(
+            'bg-brand-teal', 'text-white',
+            'bg-white', 'text-ink-secondary', 'border', 'border-slate-200', 'hover:bg-slate-100'
+          );
+          if (isActive) {
+            tab.classList.add('bg-brand-teal', 'text-white');
+          } else {
+            tab.classList.add('bg-white', 'text-ink-secondary', 'border', 'border-slate-200', 'hover:bg-slate-100');
+          }
+        });
+
+        sampleOutPanels.forEach(function (panel) {
+          const matches = panel.getAttribute('data-sample-panel') === sampleKey;
+          panel.classList.toggle('hidden', !matches);
+        });
+      }
+
+      sampleOutTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setSampleOutputTab(tab.getAttribute('data-sample-out'));
+        });
+      });
+
+      if (toggleCalloutsBtn) {
+        toggleCalloutsBtn.addEventListener('click', function () {
+          const showing = profileCalloutNote
+            ? !profileCalloutNote.classList.contains('hidden')
+            : toggleCalloutsBtn.getAttribute('aria-pressed') === 'true';
+          const nextShowing = !showing;
+
+          if (profileCalloutNote) {
+            profileCalloutNote.classList.toggle('hidden', !nextShowing);
+          }
+
+          toggleCalloutsBtn.setAttribute('aria-pressed', String(nextShowing));
+          toggleCalloutsBtn.textContent = nextShowing ? 'Hide Principle Callouts' : 'Show Principle Callouts';
+
+          profileZones.forEach(function (z) {
+            z.classList.toggle('sample-zone-highlight', nextShowing);
+          });
+
+          profileCallouts.forEach(function (badge) {
+            badge.classList.toggle('hidden', !nextShowing);
+          });
+        });
+      }
+
+      const activityChks = document.querySelectorAll('.activity-chk');
+      const activityCount = document.getElementById('activity-checklist-count');
+
+      function updateActivityCount() {
+        if (!activityCount) return;
+        let checked = 0;
+        activityChks.forEach(function (chk) {
+          if (chk.checked) checked += 1;
+        });
+        activityCount.textContent = checked + ' / ' + activityChks.length + ' Checked';
+      }
+
+      activityChks.forEach(function (chk) {
+        chk.addEventListener('change', updateActivityCount);
+      });
+      updateActivityCount();
+
+      // 8. Wrap-up Key Learning Prompt
+      const learningInput = document.getElementById('key-learning-input');
+      const saveLearningBtn = document.getElementById('save-learning-btn');
+      const clearLearningBtn = document.getElementById('clear-learning-btn');
+      const learningStatus = document.getElementById('learning-status');
+      const savedLearningDisplay = document.getElementById('saved-learning-display');
+
+      function renderSavedLearning(text) {
+        if (!savedLearningDisplay) return;
+        const clean = (text || '').trim();
+        if (!clean) {
+          savedLearningDisplay.textContent = '';
+          savedLearningDisplay.classList.add('hidden');
+          return;
+        }
+        savedLearningDisplay.innerHTML = '<span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal block mb-0.5">Your Key Learning</span>' + clean.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        savedLearningDisplay.classList.remove('hidden');
+      }
+
+      try {
+        const stored = localStorage.getItem('ict8_figma_key_learning');
+        if (stored && learningInput) {
+          learningInput.value = stored;
+          renderSavedLearning(stored);
+          if (learningStatus) learningStatus.textContent = 'Saved for class share';
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+
+      if (saveLearningBtn && learningInput) {
+        saveLearningBtn.addEventListener('click', function () {
+          const val = learningInput.value.trim();
+          if (!val) {
+            if (learningStatus) learningStatus.textContent = 'Please type one key learning first.';
+            renderSavedLearning('');
+            return;
+          }
+          try {
+            localStorage.setItem('ict8_figma_key_learning', val);
+          } catch (e) {
+            // Ignore storage restrictions
+          }
+          renderSavedLearning(val);
+          if (learningStatus) learningStatus.textContent = 'Saved!';
+        });
+      }
+
+      if (clearLearningBtn && learningInput) {
+        clearLearningBtn.addEventListener('click', function () {
+          learningInput.value = '';
+          try {
+            localStorage.removeItem('ict8_figma_key_learning');
+          } catch (e) {
+            // Ignore storage restrictions
+          }
+          renderSavedLearning('');
+          if (learningStatus) learningStatus.textContent = 'Cleared';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
