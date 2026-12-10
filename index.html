@@ -56,7 +56,7 @@
           boxShadow: {
             sheet: '0 4px 18px -4px rgba(18, 70, 86, 0.08), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
             card: '0 10px 26px -8px rgba(18, 70, 86, 0.12)',
-            figmaDock: '0 10px 28px rgba(0, 0, 0, 0.55)'
+            figmaDock: '0 6px 20px rgba(15, 23, 42, 0.12)'
           }
         }
       }
@@ -85,7 +85,37 @@
     .figma-hot-selected {
       outline: 2px solid #0D99FF !important;
       outline-offset: 1px;
-      box-shadow: 0 0 0 3px rgba(13, 153, 255, 0.22);
+      box-shadow: 0 0 0 3px rgba(13, 153, 255, 0.2);
+    }
+
+    .figma-workbench {
+      display: grid;
+      grid-template-columns: 52px 212px minmax(0, 1fr) 264px;
+      min-height: 510px;
+    }
+
+    @media (max-width: 1023px) {
+      .figma-workbench {
+        grid-template-columns: 52px 192px minmax(0, 1fr);
+      }
+      .figma-inspector-col {
+        grid-column: 1 / -1;
+        border-left: 0 !important;
+        border-top: 1px solid #E5E7EB;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .figma-workbench {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figma-rail-col,
+      .figma-layers-col,
+      .figma-canvas-col,
+      .figma-inspector-col {
+        border-left: 0 !important;
+        border-right: 0 !important;
+      }
     }
   </style>
 </head>
@@ -359,10 +389,10 @@
           </div>
           <div class="flex items-center gap-1.5">
             <button id="canvas-mode-artboard" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-brand-teal text-white transition">
-              Frame 1 Canvas
+              Blank Canvas
             </button>
             <button id="canvas-mode-profile" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-surface-subtle text-ink-secondary border border-slate-200 hover:bg-slate-200/70 transition">
-              Profile Preview
+              Profile Sample
             </button>
           </div>
         </div>
@@ -371,16 +401,16 @@
           Click any part of the Figma interface or toolbar below to inspect what it does.
         </p>
 
-        <div class="grid lg:grid-cols-12 gap-4 items-start">
-          <!-- Modern Dark-Mode Figma UI Workbench -->
-          <div class="lg:col-span-8 rounded-2xl border border-[#383838] bg-[#1E1E1E] text-[#F3F4F6] overflow-hidden shadow-card select-none">
-            <div class="flex flex-col md:flex-row min-h-[455px]">
+        <div class="space-y-4">
+          <!-- Ideal Light-Mode Figma UI Workbench -->
+          <div class="w-full rounded-2xl border border-slate-200 bg-[#F5F5F5] text-[#1F2328] overflow-hidden shadow-card select-none relative">
+            <div class="figma-workbench">
 
               <!-- 1. Far-Left Narrow Vertical Rail -->
-              <aside aria-label="Figma Left Rail" class="w-full md:w-12 bg-[#252525] border-b md:border-b-0 md:border-r border-[#383838] px-2 py-2 md:py-2.5 flex md:flex-col items-center justify-between gap-2 shrink-0">
-                <div class="flex md:flex-col items-center gap-2">
-                  <button type="button" data-ui-part="menu" title="Figma Menu / File" class="figma-hot w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[#363636] transition">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <aside aria-label="Figma Left Rail" class="figma-rail-col bg-white border-b sm:border-b-0 sm:border-r border-[#E5E7EB] px-2 py-2.5 flex sm:flex-col items-center justify-between gap-2">
+                <div class="flex sm:flex-col items-center gap-2">
+                  <button type="button" data-ui-part="menu" title="Figma Menu / File" class="figma-hot w-9 h-9 rounded-lg flex items-center justify-center hover:bg-[#F3F4F6] transition shrink-0">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path d="M8 3h4v6H8a3 3 0 1 1 0-6Z" fill="#F24E1E"/>
                       <path d="M12 3h4a3 3 0 1 1 0 6h-4V3Z" fill="#FF7262"/>
                       <path d="M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" fill="#1ABCFE"/>
@@ -389,203 +419,168 @@
                     </svg>
                   </button>
 
-                  <button type="button" data-ui-part="menu" class="figma-hot w-8 h-8 rounded-lg bg-[#363636] text-white flex flex-col items-center justify-center gap-0.5 hover:bg-[#404040] transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <button type="button" data-ui-part="menu" class="figma-hot w-9 h-9 rounded-lg bg-[#EBF5FF] text-[#0D99FF] flex flex-col items-center justify-center gap-0.5 hover:bg-[#DCEEFF] transition shrink-0">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13H7V3z"/>
                       <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5"/>
                     </svg>
-                    <span class="text-[8px] leading-none text-[#D1D5DB]">File</span>
+                    <span class="text-[9px] font-medium leading-none text-[#1F2328]">File</span>
                   </button>
 
-                  <button type="button" data-ui-part="toolbar" class="figma-hot w-8 h-8 rounded-lg text-[#D1D5DB] flex flex-col items-center justify-center gap-0.5 hover:bg-[#363636] transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <button type="button" data-ui-part="toolbar" class="figma-hot w-9 h-9 rounded-lg text-[#374151] flex flex-col items-center justify-center gap-0.5 hover:bg-[#F3F4F6] transition shrink-0">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                       <circle cx="12" cy="12" r="8"/>
                       <path stroke-linecap="round" d="M12 8v8M8 12h8"/>
                     </svg>
-                    <span class="text-[8px] leading-none text-[#9CA3AF]">Assets</span>
+                    <span class="text-[9px] font-medium leading-none text-[#4B5563]">Assets</span>
                   </button>
 
-                  <button type="button" data-ui-part="toolbar" class="figma-hot w-8 h-8 rounded-lg text-[#D1D5DB] flex flex-col items-center justify-center gap-0.5 hover:bg-[#363636] transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <button type="button" data-ui-part="toolbar" class="figma-hot w-9 h-9 rounded-lg text-[#374151] flex flex-col items-center justify-center gap-0.5 hover:bg-[#F3F4F6] transition shrink-0">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
                     </svg>
-                    <span class="text-[8px] leading-none text-[#9CA3AF]">Tools</span>
+                    <span class="text-[9px] font-medium leading-none text-[#4B5563]">Tools</span>
                   </button>
 
-                  <button type="button" data-ui-part="properties" class="figma-hot w-8 h-8 rounded-lg text-[#D1D5DB] flex flex-col items-center justify-center gap-0.5 hover:bg-[#363636] transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <button type="button" data-ui-part="properties" class="figma-hot w-9 h-9 rounded-lg text-[#374151] flex flex-col items-center justify-center gap-0.5 hover:bg-[#F3F4F6] transition shrink-0">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
                     </svg>
-                    <span class="text-[8px] leading-none text-[#9CA3AF]">Vars</span>
+                    <span class="text-[9px] font-medium leading-none text-[#4B5563]">Variables</span>
                   </button>
                 </div>
-
-                <span class="hidden md:block text-[9px] text-[#9CA3AF]">UI</span>
               </aside>
 
               <!-- 2. Left Project, Pages & Layers Panel -->
-              <aside aria-label="Layers and Pages" class="w-full md:w-52 bg-[#2C2C2C] border-b md:border-b-0 md:border-r border-[#383838] flex flex-col shrink-0">
-                <button type="button" data-ui-part="project-name" class="figma-hot w-full text-left px-3 py-2.5 border-b border-[#383838] hover:bg-[#363636] transition flex items-start justify-between">
-                  <div>
-                    <div class="flex items-center gap-1 text-xs font-semibold text-white">
-                      <span>Untitled</span>
-                      <svg class="w-3 h-3 text-[#9CA3AF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <aside aria-label="Layers and Pages" class="figma-layers-col bg-white border-b sm:border-b-0 sm:border-r border-[#E5E7EB] flex flex-col min-w-0">
+                <button type="button" data-ui-part="project-name" class="figma-hot w-full text-left px-3.5 py-2.5 border-b border-[#E5E7EB] hover:bg-[#F9FAFB] transition flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1 text-xs font-semibold text-[#111827]">
+                      <span class="truncate">Untitled</span>
+                      <svg class="w-3 h-3 text-[#6B7280] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                       </svg>
                     </div>
-                    <p class="text-[11px] text-[#9CA3AF] mt-0.5">Drafts</p>
+                    <p class="text-[11px] text-[#6B7280] mt-0.5 truncate">Drafts</p>
                   </div>
-                  <span class="text-[10px] text-[#D1D5DB] px-1.5 py-0.5 rounded bg-[#252525] border border-[#383838]">File</span>
+                  <svg class="w-4 h-4 text-[#4B5563] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>
+                  </svg>
                 </button>
 
-                <div class="px-2 py-2.5 border-b border-[#383838]">
-                  <div class="flex items-center justify-between px-1.5 mb-1.5">
-                    <span class="text-[11px] font-semibold text-[#D1D5DB]">Pages</span>
-                    <div class="flex items-center gap-1.5 text-[#9CA3AF]">
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <div class="px-2.5 py-2.5 border-b border-[#E5E7EB]">
+                  <div class="flex items-center justify-between px-1.5 mb-2">
+                    <span class="text-[11px] font-semibold text-[#111827]">Pages</span>
+                    <div class="flex items-center gap-2 text-[#4B5563] shrink-0">
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
                       </svg>
-                      <span class="text-xs leading-none">+</span>
+                      <span class="text-sm leading-none">+</span>
                     </div>
                   </div>
-                  <div class="px-2.5 py-1.5 rounded-md bg-[#363636] text-[11px] font-medium text-white">
+                  <div class="px-2.5 py-1.5 rounded-md bg-[#F3F4F6] text-[11px] font-medium text-[#111827] truncate">
                     Page 1
                   </div>
                 </div>
 
-                <div class="p-2 flex-1 space-y-1">
-                  <div class="flex items-center justify-between px-1.5 py-1">
-                    <span class="text-[11px] font-semibold text-[#D1D5DB]">Layers</span>
-                  </div>
-                  <button type="button" data-ui-part="layers" class="figma-hot figma-hot-selected w-full flex items-center gap-2 px-2.5 py-1.5 rounded bg-[#3B4A5A] border border-[#0D99FF]/50 text-left text-xs font-medium text-white transition">
-                    <span class="text-[#9CA3AF] font-bold">#</span>
-                    <span class="truncate">Frame 1</span>
+                <div class="p-2.5 flex-1">
+                  <button type="button" data-ui-part="layers" class="figma-hot w-full flex items-center justify-between px-1.5 py-1 rounded hover:bg-[#F3F4F6] text-left transition">
+                    <span class="text-[11px] font-semibold text-[#111827]">Layers</span>
+                    <span class="text-[10px] text-[#6B7280]">Inspect</span>
                   </button>
                 </div>
               </aside>
 
               <!-- 3. Center Canvas + Bottom Floating Toolbar -->
-              <div class="flex-1 flex flex-col justify-between bg-[#1E1E1E] relative min-w-0">
-                <div class="h-10 px-3 flex items-center justify-between md:justify-end">
-                  <span class="md:hidden text-[11px] font-mono text-[#9CA3AF]">Frame 1 &bull; 800 &times; 300</span>
-                </div>
+              <div class="figma-canvas-col flex flex-col justify-between bg-[#F5F5F5] min-w-0">
+                <div id="figma-canvas-frame" data-ui-part="frame-tool" class="figma-hot flex-1 px-4 sm:px-6 py-6 flex flex-col items-center justify-center min-w-0 cursor-pointer">
+                  <div id="frame-view-artboard" class="w-full max-w-[440px] min-h-[220px] rounded-xl border border-dashed border-slate-300/80 bg-[#F8F9FA]/80 px-5 py-6 flex flex-col items-center justify-center text-center space-y-1.5">
+                    <p class="text-xs font-semibold text-[#374151]">Figma Canvas (#F5F5F5)</p>
+                    <p class="text-[11px] text-[#6B7280]">Select the Frame Tool (#) or click any interface control to inspect its role</p>
+                  </div>
 
-                <div class="flex-1 px-4 sm:px-8 pb-4 flex flex-col items-center justify-center">
-                  <div class="w-full max-w-[490px]">
-                    <div class="flex items-center justify-between text-[11px] mb-1">
-                      <button type="button" data-ui-part="layers" class="figma-hot text-[#0D99FF] font-semibold hover:underline">
-                        Frame 1
-                      </button>
-                      <span class="text-[#9CA3AF] font-mono text-[10px]">X: -558 &middot; Y: -280</span>
-                    </div>
-
-                    <div id="figma-canvas-frame" data-ui-part="frame-tool" class="figma-hot relative bg-white text-[#0F172A] border-2 border-[#0D99FF] min-h-[176px] p-4 flex flex-col justify-between cursor-pointer">
-                      <span class="w-2 h-2 bg-white border border-[#0D99FF] absolute -top-1 -left-1"></span>
-                      <span class="w-2 h-2 bg-white border border-[#0D99FF] absolute -top-1 -right-1"></span>
-                      <span class="w-2 h-2 bg-white border border-[#0D99FF] absolute -bottom-1 -left-1"></span>
-                      <span class="w-2 h-2 bg-white border border-[#0D99FF] absolute -bottom-1 -right-1"></span>
-
-                      <div id="frame-view-artboard" class="my-auto text-center py-4 space-y-1">
-                        <p class="text-xs font-semibold text-slate-400">Frame 1 &bull; White Canvas (#FFFFFF)</p>
-                        <p class="text-[11px] text-slate-400">Click Frame 1 or toolbar icons to inspect</p>
+                  <div id="frame-view-profile" class="hidden w-full max-w-[440px] rounded-xl bg-white border border-slate-200 p-4 shadow-sm space-y-2.5 text-left">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full bg-brand-teal text-white font-bold text-xs flex items-center justify-center shrink-0">
+                        G8
                       </div>
-
-                      <div id="frame-view-profile" class="hidden space-y-2.5">
-                        <div class="flex items-center gap-3">
-                          <div class="w-10 h-10 rounded-full bg-brand-teal text-white font-bold text-xs flex items-center justify-center shrink-0">
-                            G8
-                          </div>
-                          <div>
-                            <p class="text-xs font-bold text-brand-tealDark">Grade 8 Student Profile</p>
-                            <p class="text-[11px] text-slate-500">Section: ICT 8 &middot; Alignment, Contrast &amp; Hierarchy</p>
-                          </div>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2 text-[11px]">
-                          <div class="rounded bg-slate-50 border border-slate-200 px-2.5 py-1.5">
-                            <span class="font-semibold text-brand-tealDark">Favorite Tool:</span> Frame &amp; Type
-                          </div>
-                          <div class="rounded bg-slate-50 border border-slate-200 px-2.5 py-1.5">
-                            <span class="font-semibold text-brand-tealDark">Goal:</span> Clean White Space
-                          </div>
-                        </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-bold text-brand-tealDark truncate">Grade 8 Student Profile Frame</p>
+                        <p class="text-[11px] text-slate-500 truncate">Section: ICT 8 &middot; Alignment, Contrast &amp; Hierarchy</p>
                       </div>
                     </div>
-
-                    <div class="mt-2.5 flex justify-center">
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#0D99FF] text-white text-[11px] font-mono font-semibold">
-                        <span>800</span>
-                        <span class="inline-flex flex-col gap-[1.5px] opacity-90" aria-hidden="true">
-                          <span class="w-2.5 h-[1.5px] bg-white"></span>
-                          <span class="w-2.5 h-[1.5px] bg-white"></span>
-                          <span class="w-2.5 h-[1.5px] bg-white"></span>
-                        </span>
-                        <span>300</span>
-                      </span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                      <div class="rounded bg-slate-50 border border-slate-200 px-2.5 py-1.5">
+                        <span class="font-semibold text-brand-tealDark">Tools:</span> Frame, Shape &amp; Type
+                      </div>
+                      <div class="rounded bg-slate-50 border border-slate-200 px-2.5 py-1.5">
+                        <span class="font-semibold text-brand-tealDark">Focus:</span> Clean White Space
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Bottom Floating Pill Toolbar -->
-                <div class="px-3 pb-3.5 pt-1 flex justify-center">
-                  <div role="toolbar" aria-label="Figma Toolbar Tools" class="inline-flex flex-wrap items-center gap-1 bg-[#2C2C2C] border border-[#383838] rounded-xl px-2 py-1.5 shadow-figmaDock">
-                    <button type="button" data-ui-part="select-tool" class="figma-hot px-2 py-1.5 rounded-lg bg-[#0D99FF] text-white flex items-center gap-1 text-xs font-semibold transition" title="Select Tool (Move & Scale)">
-                      <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <!-- Bottom Floating Pill Toolbar (Single Horizontal Row) -->
+                <div class="px-3 pb-4 pt-1 flex justify-center overflow-x-auto">
+                  <div role="toolbar" aria-label="Figma Toolbar Tools" class="inline-flex flex-nowrap items-center gap-1 bg-white border border-[#E5E7EB] rounded-xl px-2 py-1.5 shadow-figmaDock shrink-0">
+                    <button type="button" data-ui-part="select-tool" class="figma-hot px-2 py-1.5 rounded-lg bg-[#0D99FF] text-white inline-flex items-center gap-1 text-xs font-semibold transition shrink-0 whitespace-nowrap" title="Select Tool (Move & Scale)">
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M5 3l14 8-6 2 3 7-3 1-3-7-5 4V3z"/>
                       </svg>
-                      <span class="text-[10px]">&#9662;</span>
+                      <span class="text-[10px] leading-none">&#9662;</span>
                     </button>
 
-                    <button type="button" data-ui-part="frame-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] flex items-center gap-1 text-xs font-mono transition" title="Frame Tool & Slice">
-                      <span>#</span>
-                      <span class="text-[10px] text-[#9CA3AF]">&#9662;</span>
+                    <button type="button" data-ui-part="frame-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#1F2328] hover:bg-[#F3F4F6] inline-flex items-center gap-1 text-xs font-mono transition shrink-0 whitespace-nowrap" title="Frame Tool & Slice">
+                      <span class="leading-none">#</span>
+                      <span class="text-[10px] leading-none text-[#6B7280]">&#9662;</span>
                     </button>
 
-                    <button type="button" data-ui-part="shape-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] flex items-center gap-1 text-xs transition" title="Shape Tools">
-                      <span class="w-3.5 h-3.5 border-[1.7px] border-current rounded-[2px] inline-block"></span>
-                      <span class="text-[10px] text-[#9CA3AF]">&#9662;</span>
+                    <button type="button" data-ui-part="shape-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#1F2328] hover:bg-[#F3F4F6] inline-flex items-center gap-1 text-xs transition shrink-0 whitespace-nowrap" title="Shape Tools">
+                      <span class="w-3.5 h-3.5 border-[1.7px] border-current rounded-[2px] inline-block shrink-0"></span>
+                      <span class="text-[10px] leading-none text-[#6B7280]">&#9662;</span>
                     </button>
 
-                    <button type="button" data-ui-part="pen-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] flex items-center gap-1 text-xs transition" title="Pen Tool & Pencil Dropdown">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <button type="button" data-ui-part="pen-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#1F2328] hover:bg-[#F3F4F6] inline-flex items-center gap-1 text-xs transition shrink-0 whitespace-nowrap" title="Pen Tool & Pencil Dropdown">
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
                       </svg>
-                      <span class="text-[10px] text-[#9CA3AF]">&#9662;</span>
+                      <span class="text-[10px] leading-none text-[#6B7280]">&#9662;</span>
                     </button>
 
-                    <button type="button" data-ui-part="type-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] flex items-center gap-1 text-xs font-serif font-bold transition" title="Type Tool">
-                      <span>T</span>
-                      <span class="text-[10px] font-sans text-[#9CA3AF]">&#9662;</span>
+                    <button type="button" data-ui-part="type-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#1F2328] hover:bg-[#F3F4F6] inline-flex items-center gap-1 text-xs font-serif font-bold transition shrink-0 whitespace-nowrap" title="Type Tool">
+                      <span class="leading-none">T</span>
+                      <span class="text-[10px] leading-none font-sans text-[#6B7280]">&#9662;</span>
                     </button>
 
-                    <button type="button" data-ui-part="comment-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] flex items-center gap-1 text-xs transition" title="Comment Tool">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <button type="button" data-ui-part="comment-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#1F2328] hover:bg-[#F3F4F6] inline-flex items-center gap-1 text-xs transition shrink-0 whitespace-nowrap" title="Comment Tool">
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                       </svg>
-                      <span class="text-[10px] text-[#9CA3AF]">&#9662;</span>
+                      <span class="text-[10px] leading-none text-[#6B7280]">&#9662;</span>
                     </button>
 
-                    <button type="button" data-ui-part="toolbar" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] flex items-center gap-1 text-xs transition" title="More Toolbar Options">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <button type="button" data-ui-part="toolbar" class="figma-hot px-2 py-1.5 rounded-lg text-[#1F2328] hover:bg-[#F3F4F6] inline-flex items-center gap-1 text-xs transition shrink-0 whitespace-nowrap" title="More Toolbar Options">
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/>
                         <rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>
                       </svg>
-                      <span class="text-[10px] text-[#9CA3AF]">&#9662;</span>
+                      <span class="text-[10px] leading-none text-[#6B7280]">&#9662;</span>
                     </button>
 
-                    <span class="h-4 w-px bg-[#383838] mx-0.5"></span>
+                    <span class="h-4 w-px bg-[#E5E7EB] mx-0.5 shrink-0"></span>
 
-                    <button type="button" data-ui-part="pen-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#D1D5DB] hover:bg-[#363636] text-xs transition" title="Pencil Sketch">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <button type="button" data-ui-part="pen-tool" class="figma-hot px-2 py-1.5 rounded-lg text-[#4B5563] hover:bg-[#F3F4F6] inline-flex items-center justify-center text-xs transition shrink-0 whitespace-nowrap" title="Pencil Sketch">
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
                       </svg>
                     </button>
-                    <button type="button" data-ui-part="properties" class="figma-hot px-2 py-1.5 rounded-lg bg-[#383838] text-white text-xs transition" title="Layout Inspector">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <button type="button" data-ui-part="properties" class="figma-hot px-2 py-1.5 rounded-lg bg-[#EBF5FF] text-[#0D99FF] inline-flex items-center justify-center text-xs transition shrink-0 whitespace-nowrap" title="Layout Inspector">
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>
                       </svg>
                     </button>
-                    <button type="button" data-ui-part="properties" class="figma-hot px-2 py-1.5 rounded-lg text-[#9CA3AF] hover:bg-[#363636] text-[10px] font-mono transition" title="Code">
+                    <button type="button" data-ui-part="properties" class="figma-hot px-2 py-1.5 rounded-lg text-[#6B7280] hover:bg-[#F3F4F6] inline-flex items-center justify-center text-[10px] font-mono transition shrink-0 whitespace-nowrap" title="Code">
                       &lt;/&gt;
                     </button>
                   </div>
@@ -593,135 +588,98 @@
               </div>
 
               <!-- 4. Right Properties Panel -->
-              <aside aria-label="Properties Panel" class="w-full md:w-60 bg-[#2C2C2C] border-t md:border-t-0 md:border-l border-[#383838] p-3 space-y-2.5 text-[11px] shrink-0 relative">
-                <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-[#383838]">
-                  <button type="button" data-ui-part="collaboration" class="figma-hot flex items-center gap-1 px-1.5 py-1 rounded-md hover:bg-[#363636] transition" title="Collaborators">
-                    <span class="w-5 h-5 rounded-full bg-amber-500 text-[#1E1E1E] text-[10px] font-bold flex items-center justify-center">S8</span>
-                    <svg class="w-2.5 h-2.5 text-[#9CA3AF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                    </svg>
+              <aside aria-label="Properties Panel" class="figma-inspector-col bg-white border-l border-[#E5E7EB] p-3 space-y-2.5 text-[11px] min-w-0 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-[#E5E7EB]">
+                    <button type="button" data-ui-part="collaboration" class="figma-hot inline-flex items-center gap-1 px-1.5 py-1 rounded-md hover:bg-[#F3F4F6] transition shrink-0" title="Collaborators">
+                      <span class="w-6 h-6 rounded-full bg-rose-500 text-white text-[10px] font-bold inline-flex items-center justify-center shrink-0">S8</span>
+                      <svg class="w-2.5 h-2.5 text-[#6B7280] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                      </svg>
+                    </button>
+
+                    <button type="button" data-ui-part="play-view" class="figma-hot inline-flex items-center gap-0.5 px-1.5 py-1 rounded-md text-[#1F2328] hover:bg-[#F3F4F6] transition shrink-0" title="Play / View Prototype">
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 4l14 8-14 8V4z"/>
+                      </svg>
+                      <svg class="w-2.5 h-2.5 text-[#6B7280] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                      </svg>
+                    </button>
+
+                    <button type="button" data-ui-part="share" class="figma-hot px-3 py-1.5 rounded-md bg-[#0D99FF] hover:bg-[#0B84DC] text-white text-[11px] font-semibold transition shrink-0 whitespace-nowrap">
+                      Share
+                    </button>
+                  </div>
+
+                  <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-2">
+                    <div class="flex items-center gap-3 font-medium">
+                      <button type="button" data-ui-part="properties" class="figma-hot text-[#111827] font-semibold">Design</button>
+                      <button type="button" data-ui-part="play-view" class="figma-hot text-[#6B7280] hover:text-[#111827]">Prototype</button>
+                    </div>
+                    <span class="text-[#374151] font-mono text-[10px] shrink-0">50% &#9662;</span>
+                  </div>
+
+                  <div class="space-y-2 pb-2 border-b border-[#E5E7EB]">
+                    <p class="font-semibold text-[#111827]">Page</p>
+                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                      <div class="flex-1 bg-[#F3F4F6] rounded px-2 py-1 flex items-center justify-between font-mono text-[10px]">
+                        <span class="inline-flex items-center gap-1.5 text-[#111827]">
+                          <span class="w-3 h-3 rounded-xs bg-[#F5F5F5] border border-slate-300 inline-block"></span>
+                          <span>F5F5F5</span>
+                        </span>
+                        <span class="text-[#4B5563]">100%</span>
+                      </div>
+                      <span class="text-[#4B5563] text-xs px-1">&#128065;</span>
+                    </div>
+                  </div>
+
+                  <button type="button" data-ui-part="properties" class="figma-hot w-full flex items-center justify-between py-1.5 px-1 rounded border-b border-[#E5E7EB] hover:bg-[#F9FAFB] transition">
+                    <span class="font-semibold text-[#111827]">Styles</span>
+                    <span class="text-sm leading-none text-[#4B5563]">+</span>
                   </button>
 
-                  <button type="button" data-ui-part="play-view" class="figma-hot flex items-center gap-0.5 px-1.5 py-1 rounded-md text-[#D1D5DB] hover:bg-[#363636] transition" title="Play / View Prototype">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 4l14 8-14 8V4z"/>
-                    </svg>
-                    <svg class="w-2.5 h-2.5 text-[#9CA3AF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                    </svg>
+                  <button type="button" data-ui-part="frame-tool" class="figma-hot w-full flex items-center justify-between py-1.5 px-1 rounded border-b border-[#E5E7EB] hover:bg-[#F9FAFB] transition">
+                    <span class="font-semibold text-[#9CA3AF]">Export</span>
+                    <span class="text-sm leading-none text-[#4B5563]">+</span>
                   </button>
 
-                  <button type="button" data-ui-part="share" class="figma-hot px-2.5 py-1 rounded-md bg-[#0D99FF] hover:bg-[#0B84DC] text-white text-[11px] font-semibold transition">
-                    Share
+                  <button type="button" data-ui-part="collaboration" class="figma-hot w-full flex items-center justify-between py-1.5 px-1 rounded hover:bg-[#F9FAFB] transition">
+                    <span class="font-semibold text-[#111827] inline-flex items-center gap-1.5">
+                      <span>MCP</span>
+                      <span class="px-1.5 py-0.5 rounded bg-[#F3F4F6] text-[10px] font-medium text-[#4B5563]">No connections</span>
+                    </span>
+                    <span class="text-sm leading-none text-[#4B5563]">+</span>
                   </button>
                 </div>
 
-                <div class="flex items-center justify-between border-b border-[#383838] pb-2">
-                  <div class="flex items-center gap-3 font-medium">
-                    <button type="button" data-ui-part="properties" class="figma-hot text-white font-semibold">Design</button>
-                    <button type="button" data-ui-part="play-view" class="figma-hot text-[#9CA3AF] hover:text-white">Prototype</button>
-                  </div>
-                  <span class="text-[#9CA3AF] font-mono text-[10px]">100% &#9662;</span>
+                <div class="pt-2 flex justify-end">
+                  <button type="button" data-ui-part="properties" title="Figma Help & Shortcuts" class="figma-hot w-8 h-8 rounded-full bg-white border border-[#E5E7EB] shadow-sm text-[#1F2328] text-xs font-bold inline-flex items-center justify-center hover:bg-[#F9FAFB] transition">
+                    ?
+                  </button>
                 </div>
-
-                <button type="button" data-ui-part="properties" class="figma-hot w-full flex items-center justify-between py-1 px-1.5 rounded hover:bg-[#363636] transition">
-                  <span class="font-semibold text-white flex items-center gap-1">
-                    <span>Frame</span>
-                    <span class="text-[10px] text-[#9CA3AF]">&#9662;</span>
-                  </span>
-                  <span class="flex items-center gap-2 text-[10px] font-mono text-[#9CA3AF]">
-                    <span>&lt;/&gt;</span>
-                    <span>&#9681;</span>
-                  </span>
-                </button>
-
-                <div class="border-t border-[#383838] pt-2 space-y-1.5">
-                  <p class="font-semibold text-[#D1D5DB]">Position</p>
-                  <div class="grid grid-cols-6 gap-1 text-[#9CA3AF] font-mono text-[10px]">
-                    <span class="py-1 rounded bg-[#252525] text-center">&#8676;</span>
-                    <span class="py-1 rounded bg-[#252525] text-center">&#8596;</span>
-                    <span class="py-1 rounded bg-[#252525] text-center">&#8677;</span>
-                    <span class="py-1 rounded bg-[#252525] text-center">&#8613;</span>
-                    <span class="py-1 rounded bg-[#252525] text-center">&#8597;</span>
-                    <span class="py-1 rounded bg-[#252525] text-center">&#8615;</span>
-                  </div>
-                  <div class="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
-                    <div class="bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 flex justify-between">
-                      <span class="text-[#9CA3AF]">X</span>
-                      <span class="text-white">-558</span>
-                    </div>
-                    <div class="bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 flex justify-between">
-                      <span class="text-[#9CA3AF]">Y</span>
-                      <span class="text-white">-280</span>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-1.5 font-mono text-[10px]">
-                    <div class="flex-1 bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 flex justify-between">
-                      <span class="text-[#9CA3AF]">&#8635;</span>
-                      <span class="text-white">0&deg;</span>
-                    </div>
-                    <span class="px-2 py-1 rounded bg-[#252525] text-[#9CA3AF]">&#8634;</span>
-                    <span class="px-2 py-1 rounded bg-[#252525] text-[#9CA3AF]">&#8596;</span>
-                    <span class="px-2 py-1 rounded bg-[#252525] text-[#9CA3AF]">&#8597;</span>
-                  </div>
-                </div>
-
-                <div class="border-t border-[#383838] pt-2 space-y-1.5">
-                  <p class="font-semibold text-[#D1D5DB]">Layout</p>
-                  <div class="grid grid-cols-4 gap-1 text-[#9CA3AF] font-mono text-[10px]">
-                    <span class="py-1 rounded bg-[#252525] text-center">&#9744;</span>
-                    <span class="py-1 rounded bg-[#252525] text-center">&#8595;</span>
-                    <span class="py-1 rounded bg-[#252525] text-center">&#8594;</span>
-                    <span class="py-1 rounded bg-[#252525] text-center">&#8862;</span>
-                  </div>
-                  <div class="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
-                    <div class="bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 flex justify-between">
-                      <span class="text-[#9CA3AF]">W</span>
-                      <span class="text-white">800</span>
-                    </div>
-                    <div class="bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 flex justify-between">
-                      <span class="text-[#9CA3AF]">H</span>
-                      <span class="text-white">300</span>
-                    </div>
-                  </div>
-                  <label class="flex items-center gap-2 text-[10px] text-[#D1D5DB]">
-                    <input type="checkbox" checked disabled class="accent-[#0D99FF] rounded" />
-                    <span>Clip content</span>
-                  </label>
-                </div>
-
-                <div class="border-t border-[#383838] pt-2 space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <p class="font-semibold text-[#D1D5DB]">Appearance</p>
-                    <span class="text-[10px] text-[#9CA3AF]">&#9673;</span>
-                  </div>
-                  <div class="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
-                    <div class="bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 text-white">100%</div>
-                    <div class="bg-[#1E1E1E] border border-[#383838] rounded px-2 py-1 text-white">0</div>
-                  </div>
-                </div>
-
-                <button type="button" data-ui-part="properties" title="Figma Help & Shortcuts" class="figma-hot hidden md:flex w-6 h-6 rounded-full bg-[#363636] border border-[#4A4A4A] text-[#D1D5DB] text-xs font-bold items-center justify-center hover:bg-[#404040] transition ml-auto">
-                  ?
-                </button>
               </aside>
 
             </div>
           </div>
 
-          <!-- Selected Interface Part Details Card -->
-          <div class="lg:col-span-4 rounded-xl bg-surface-subtle border border-slate-200/90 p-5 space-y-3">
-            <span id="ui-detail-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-brand-tealSoft text-brand-tealDark text-xs font-bold">
-              Essential Toolbar Tool
-            </span>
-            <h4 id="ui-detail-title" class="font-display text-base font-bold text-brand-tealDark">
-              Select Tool
-            </h4>
-            <p id="ui-detail-desc" class="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-              Includes Move and Scale options so you can select, position, and resize objects on your canvas.
-            </p>
-            <div class="pt-2.5 border-t border-slate-200/80 text-xs text-ink-secondary">
-              <strong class="text-brand-tealDark">Tip: </strong>
+          <!-- Selected Interface Part Details Bar -->
+          <div class="rounded-xl bg-surface-subtle border border-slate-200/90 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5 max-w-2xl">
+              <div class="flex items-center gap-2">
+                <span id="ui-detail-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-brand-tealSoft text-brand-tealDark text-xs font-bold">
+                  Essential Toolbar Tool
+                </span>
+                <h4 id="ui-detail-title" class="font-display text-base font-bold text-brand-tealDark">
+                  Select Tool
+                </h4>
+              </div>
+              <p id="ui-detail-desc" class="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                Includes Move and Scale options so you can select, position, and resize objects on your canvas.
+              </p>
+            </div>
+            <div class="md:max-w-xs md:border-l md:border-slate-200 md:pl-4 text-xs text-ink-secondary shrink-0">
+              <strong class="text-brand-tealDark block mb-0.5">Classroom Tip</strong>
               <span id="ui-detail-tip">Click an element on Frame 1 to inspect its settings in the Properties Panel.</span>
             </div>
           </div>
@@ -1335,34 +1293,40 @@
         <!-- Boxed Task Prompt -->
         <div class="rounded-xl border-2 border-slate-800 bg-surface-subtle/60 p-4 sm:p-5 space-y-2 text-xs sm:text-sm text-ink-primary">
           <p class="font-bold uppercase tracking-wide text-brand-tealDark">
-            PARTICIPATION ACTIVITY #1:
+            PARTICIPATION ACTIVITY #1: GAME QUEST
           </p>
           <p class="leading-relaxed">
-            Create a simple student profile design in Figma using text and shapes. Apply alignment, contrast, hierarchy, consistency, and white space.
+            Create a <strong class="text-ink-primary">&ldquo;Game Quest&rdquo;</strong> frame in Figma using text, shapes, and icons/avatars with the title <strong class="text-ink-primary">&ldquo;Game Quest&rdquo;</strong>, subtitle <strong class="text-ink-primary">&ldquo;Level up your design skills today!&rdquo;</strong>, and a <strong class="text-ink-primary">&ldquo;Start Playing!&rdquo;</strong> button. Apply alignment, contrast, hierarchy, consistency, and white space.
           </p>
           <p class="text-ink-secondary">
             <strong class="text-ink-primary">Objective:</strong> To apply basic design principles when creating a simple digital layout.
           </p>
         </div>
 
-        <!-- Sample Output Preview Card -->
-        <div class="rounded-xl bg-surface-subtle border border-slate-200/90 p-4 sm:p-5 space-y-3">
+        <!-- Sample Output Preview Card (Game Quest Frames) -->
+        <div class="rounded-xl bg-surface-subtle border border-slate-200/90 p-4 sm:p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-teal">Sample Output</span>
               <h4 class="font-display text-sm sm:text-base font-bold text-brand-tealDark">
-                Reference Student Profile Layouts in Figma
+                Reference &ldquo;Game Quest&rdquo; Figma Frames
               </h4>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" data-sample-out="classic" class="sample-out-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-teal text-white transition">
-                Sample 1: Card Grid
+              <button type="button" data-sample-out="all" class="sample-out-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-teal text-white transition">
+                All 4 Frames
               </button>
-              <button type="button" data-sample-out="sidebar" class="sample-out-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-slate-200 hover:bg-slate-100 transition">
-                Sample 2: Left Badge
+              <button type="button" data-sample-out="8e" class="sample-out-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-slate-200 hover:bg-slate-100 transition">
+                8E-PA#1
               </button>
-              <button type="button" data-sample-out="banner" class="sample-out-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-slate-200 hover:bg-slate-100 transition">
-                Sample 3: Header Strip
+              <button type="button" data-sample-out="8r" class="sample-out-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-slate-200 hover:bg-slate-100 transition">
+                8R-PA#1
+              </button>
+              <button type="button" data-sample-out="8s" class="sample-out-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-slate-200 hover:bg-slate-100 transition">
+                8S-PA#1
+              </button>
+              <button type="button" data-sample-out="8t" class="sample-out-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-slate-200 hover:bg-slate-100 transition">
+                8T-PA#1
               </button>
               <button id="toggle-profile-callouts" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition">
                 Show Principle Callouts
@@ -1370,124 +1334,118 @@
             </div>
           </div>
 
-          <div class="rounded-xl bg-white border border-slate-200 p-4 sm:p-5 max-w-2xl mx-auto space-y-4">
-            <!-- Sample Output 1: Card Grid -->
-            <div data-sample-panel="classic" class="sample-out-panel space-y-4">
-              <div data-pcall="alignment hierarchy contrast" class="profile-zone flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-100 rounded-lg p-2">
-                <div class="flex items-center gap-3">
-                  <div class="w-12 h-12 rounded-full bg-brand-teal text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">
-                    MC
-                  </div>
-                  <div>
-                    <p class="font-display font-bold text-sm sm:text-base text-brand-tealDark">Mara C. Santos</p>
-                    <p class="text-xs text-ink-secondary">Grade 8 &middot; St. Lorenzo Ruiz &middot; ICT 8</p>
-                  </div>
+          <div class="rounded-xl bg-[#F4F4F6] border border-slate-200/90 p-4 sm:p-5 space-y-5">
+            <!-- Top Row: 8E-PA#1 & 8R-PA#1 -->
+            <div class="grid md:grid-cols-2 gap-5 items-start">
+              <!-- 8E-PA#1: Game Quest -->
+              <div data-sample-frame="8e" class="game-quest-frame space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-slate-400">8E-PA#1: Game Quest</span>
+                  <span class="profile-callout hidden text-[10px] font-bold px-2 py-0.5 rounded bg-brand-tealSoft text-brand-tealDark">
+                    Strong Contrast &amp; Hierarchy
+                  </span>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-brand-tealSoft text-brand-tealDark text-[11px] font-bold self-start sm:self-auto">
-                  Student Profile
-                </span>
+                <div data-pcall="contrast hierarchy alignment whitespace" class="profile-zone rounded-3xl bg-[#7B2CBF] px-6 py-7 flex flex-col items-center text-center text-white shadow-sm">
+                  <div class="w-16 h-16 rounded-full bg-[#D896E8] flex items-center justify-center text-2xl shadow-xs">
+                    &#128640;
+                  </div>
+                  <p class="mt-3.5 font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">
+                    Game Quest
+                  </p>
+                  <p class="mt-1 text-xs sm:text-sm text-purple-100">
+                    Level up your design skills today!
+                  </p>
+                  <span class="mt-4 inline-block rounded-full bg-[#D1D1D6] px-6 py-2.5 text-xs sm:text-sm font-bold text-[#1F1F23]">
+                    Start Playing!
+                  </span>
+                </div>
               </div>
 
-              <div data-pcall="repetition consistency whitespace" class="profile-zone grid sm:grid-cols-2 gap-3 rounded-lg p-1">
-                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-brand-teal">About &amp; Interests</p>
-                  <p class="text-xs text-ink-secondary leading-relaxed">
-                    Enjoys UI design in Figma, organizing layers cleanly, and making simple digital layouts.
-                  </p>
+              <!-- 8R-PA#1: Game Quest -->
+              <div data-sample-frame="8r" class="game-quest-frame space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-slate-400">8R-PA#1: Game Quest</span>
+                  <span class="profile-callout hidden text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">
+                    Check Button Contrast &amp; Alignment
+                  </span>
                 </div>
-                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-brand-teal">Favorite Tools &amp; Focus</p>
-                  <p class="text-xs text-ink-secondary leading-relaxed">
-                    Frame Tool, Shape Tools, Type Tool &middot; Focus on Alignment &amp; White Space.
+                <div data-pcall="repetition consistency alignment whitespace" class="profile-zone rounded-3xl bg-[#5CA4A9] px-6 py-7 flex flex-col items-center text-center text-white shadow-sm">
+                  <div class="w-16 h-16 rounded-full bg-[#D4D6D5] flex items-center justify-center text-xl shadow-xs">
+                    &#127950;
+                  </div>
+                  <p class="mt-3.5 font-serif font-bold text-xl sm:text-2xl tracking-wide text-white">
+                    Game Quest
                   </p>
+                  <p class="mt-1 text-xs sm:text-sm text-teal-50/95">
+                    Level up your design skills today!
+                  </p>
+                  <span class="mt-4 inline-block rounded-full bg-[#D4D6D5] px-6 py-2 text-xs sm:text-sm font-medium text-[#7A6B43]">
+                    Start Playing!
+                  </span>
                 </div>
               </div>
             </div>
 
-            <!-- Sample Output 2: Left Badge & Stacked Details -->
-            <div data-sample-panel="sidebar" class="sample-out-panel hidden grid sm:grid-cols-12 gap-3.5 items-stretch">
-              <div data-pcall="contrast hierarchy balance" class="profile-zone sm:col-span-5 rounded-xl bg-brand-tealDark text-white p-4 flex flex-col justify-between space-y-3">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-900 font-display font-extrabold text-sm flex items-center justify-center shrink-0">
-                    JL
-                  </div>
-                  <div>
-                    <p class="font-display font-bold text-sm leading-tight">Joaquin L. Reyes</p>
-                    <p class="text-[11px] text-teal-200">Grade 8 &middot; ICT 8</p>
-                  </div>
+            <!-- Bottom Row: 8S-PA#1 (Vertical Frame) & 8T-PA#1 (Wide Frame) -->
+            <div class="grid md:grid-cols-12 gap-5 items-start">
+              <!-- 8S-PA#1: Game Quest -->
+              <div data-sample-frame="8s" class="game-quest-frame md:col-span-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-slate-400 truncate">8S-PA#1: Game Quest</span>
+                  <span class="profile-callout hidden text-[10px] font-bold px-2 py-0.5 rounded bg-brand-tealSoft text-brand-tealDark">
+                    Compact Vertical Frame
+                  </span>
                 </div>
-                <p class="text-[11px] text-teal-100/90 leading-relaxed">
-                  Goal: Clean frames, clear hierarchy, and readable contrast.
-                </p>
+                <div data-pcall="hierarchy alignment consistency" class="profile-zone rounded-2xl bg-[#F29E97] px-4 py-6 flex flex-col items-center justify-between text-center min-h-[260px] shadow-sm">
+                  <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-full bg-[#F7D53A] border-[3px] border-[#5E1612] flex items-center justify-center text-xl">
+                      &#128105;&#8205;&#127891;
+                    </div>
+                    <p class="mt-2.5 font-display font-extrabold text-sm text-[#4B110E]">
+                      Game Quest
+                    </p>
+                    <p class="mt-1 text-[10px] leading-tight text-[#5E1612]/90 max-w-[125px]">
+                      Level up your design skills today!
+                    </p>
+                  </div>
+                  <span class="mt-5 inline-block rounded-full bg-[#5E1612] px-4 py-1.5 text-[10px] font-semibold text-[#F8D7D4]">
+                    Start Playing!
+                  </span>
+                </div>
               </div>
 
-              <div data-pcall="alignment repetition consistency whitespace" class="profile-zone sm:col-span-7 space-y-2.5 rounded-lg p-1">
-                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-brand-teal">About Me</p>
-                  <p class="text-xs text-ink-secondary leading-relaxed">
-                    Loves sketching wireframes and aligning shapes evenly on a Figma frame.
+              <!-- 8T-PA#1: Game Quest -->
+              <div data-sample-frame="8t" class="game-quest-frame md:col-span-8 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-slate-400">8T-PA#1: Game Quest</span>
+                  <span class="profile-callout hidden text-[10px] font-bold px-2 py-0.5 rounded bg-brand-tealSoft text-brand-tealDark">
+                    Clear Title Scale &amp; Contrast CTA
+                  </span>
+                </div>
+                <div data-pcall="hierarchy contrast alignment whitespace" class="profile-zone rounded-3xl bg-[#F3B6E6] px-6 py-7 flex flex-col items-center text-center shadow-sm">
+                  <div class="w-16 h-16 rounded-full bg-[#F7D53A] border-[3px] border-[#4B3F72] flex items-center justify-center text-2xl">
+                    &#129489;&#8205;&#128187;
+                  </div>
+                  <p class="mt-3.5 font-display font-black text-2xl sm:text-3xl tracking-tight text-[#4B3F72]">
+                    Game Quest
                   </p>
-                </div>
-                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-brand-teal">Tools Used</p>
-                  <p class="text-xs text-ink-secondary leading-relaxed">
-                    Select Tool, Shape Tools &amp; Type Tool with consistent 12px spacing.
+                  <p class="mt-1 text-xs sm:text-sm font-medium text-[#5C4D7D]">
+                    Level up your design skills today!
                   </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Sample Output 3: Header Strip & 3-Column Summary -->
-            <div data-sample-panel="banner" class="sample-out-panel hidden space-y-3.5">
-              <div data-pcall="hierarchy contrast alignment" class="profile-zone rounded-xl bg-surface-subtle border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-lg bg-brand-teal text-white font-display font-bold text-xs flex items-center justify-center shrink-0">
-                    CM
-                  </div>
-                  <div>
-                    <p class="font-display font-bold text-sm text-brand-tealDark">Chloe M. Cruz</p>
-                    <p class="text-[11px] text-ink-secondary">Grade 8 &middot; Section ICT 8</p>
-                  </div>
-                </div>
-                <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-semibold">
-                  Profile Frame
-                </span>
-              </div>
-
-              <div data-pcall="repetition consistency proximity whitespace" class="profile-zone grid sm:grid-cols-3 gap-2.5 rounded-lg p-1">
-                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
-                  <p class="text-[11px] font-bold text-brand-tealDark">Hobby</p>
-                  <p class="text-xs text-ink-secondary leading-relaxed">Digital posters &amp; icons.</p>
-                </div>
-                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
-                  <p class="text-[11px] font-bold text-brand-tealDark">Principle</p>
-                  <p class="text-xs text-ink-secondary leading-relaxed">White space &amp; alignment.</p>
-                </div>
-                <div class="rounded-lg bg-surface-subtle border border-slate-200/80 p-3 space-y-1">
-                  <p class="text-[11px] font-bold text-brand-tealDark">Next Step</p>
-                  <p class="text-xs text-ink-secondary leading-relaxed">Name layers &amp; groups.</p>
+                  <span class="mt-4 inline-block rounded-full bg-[#4B3F72] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white">
+                    Start Playing!
+                  </span>
                 </div>
               </div>
             </div>
 
             <p id="profile-callout-note" class="hidden rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950">
-              <strong>Applied Principles:</strong> <em>Hierarchy</em> makes the student&rsquo;s name stand out first; <em>Alignment &amp; Contrast</em> keep text crisp against light or dark blocks; <em>Consistency &amp; Proximity</em> group related info cleanly; and <em>White Space</em> gives every block room to breathe.
+              <strong>Design Principle Check on &ldquo;Game Quest&rdquo; Frames:</strong> <em>Hierarchy</em> makes &ldquo;Game Quest&rdquo; stand out above &ldquo;Level up your design skills today!&rdquo;; <em>Alignment &amp; White Space</em> keep the icon, title, subtitle, and &ldquo;Start Playing!&rdquo; button centered with clean spacing; and <em>Contrast</em> affects how easily &ldquo;Start Playing!&rdquo; pops against its button fill.
             </p>
           </div>
         </div>
 
-        <!-- Interactive Checklist for Student Profile Design -->
-        <div id="activity-checklist" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-subtle border border-slate-200/80 cursor-pointer">
-            <input type="checkbox" class="activity-chk w-4 h-4 accent-brand-teal rounded" />
-            <span><strong class="text-brand-tealDark">Alignment:</strong> Text &amp; shapes line up neatly.</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-subtle border border-slate-200/80 cursor-pointer">
-            <input type="checkbox" class="activity-chk w-4 h-4 accent-brand-teal rounded" />
-            <span><strong class="text-brand-tealDark">Contrast:</strong> Text stands out clearly.</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-subtle border border-slate-200/80 cursor-pointer">
-            <input type="checkbox" class="activity-chk w-4 h-4 accent-brand-teal rounded" />
+        <!-- Interactive Checklist for Game Quest Design -->
             <span><strong class="text-brand-tealDark">Hierarchy:</strong> Name &amp; title lead clearly.</span>
           </label>
           <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-subtle border border-slate-200/80 cursor-pointer">
@@ -1541,8 +1499,11 @@
             <h4 class="font-display text-base font-bold text-brand-tealDark">
               DARB
             </h4>
+            <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-bold text-amber-950">
+              Drill#1 next meeting (January 2027)
+            </div>
             <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-              Practice navigating Figma and using the basic tools. Prepare for the next meeting on <strong class="text-ink-primary">grids</strong>, <strong class="text-ink-primary">layouts</strong>, <strong class="text-ink-primary">colors</strong>, <strong class="text-ink-primary">typography</strong>, and <strong class="text-ink-primary">wireframes</strong>.
+              Practice navigating Figma and using the basic tools. Prepare for <strong class="text-ink-primary">Drill#1 next meeting (January 2027)</strong> and topics on <strong class="text-ink-primary">grids</strong>, <strong class="text-ink-primary">layouts</strong>, <strong class="text-ink-primary">colors</strong>, <strong class="text-ink-primary">typography</strong>, and <strong class="text-ink-primary">wireframes</strong>.
             </p>
             <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-semibold text-brand-tealDark">
               <span class="px-2 py-0.5 rounded bg-white border border-slate-200">Grids</span>
@@ -2118,7 +2079,7 @@
 
       // 7. Sample Output Principle Callouts Toggle & Student Activity Checklist Counter
       const sampleOutTabs = document.querySelectorAll('.sample-out-tab[data-sample-out]');
-      const sampleOutPanels = document.querySelectorAll('.sample-out-panel[data-sample-panel]');
+      const sampleFrames = document.querySelectorAll('.game-quest-frame[data-sample-frame]');
       const toggleCalloutsBtn = document.getElementById('toggle-profile-callouts');
       const profileCalloutNote = document.getElementById('profile-callout-note');
       const profileZones = document.querySelectorAll('.profile-zone');
@@ -2138,9 +2099,9 @@
           }
         });
 
-        sampleOutPanels.forEach(function (panel) {
-          const matches = panel.getAttribute('data-sample-panel') === sampleKey;
-          panel.classList.toggle('hidden', !matches);
+        sampleFrames.forEach(function (frame) {
+          const matches = sampleKey === 'all' || frame.getAttribute('data-sample-frame') === sampleKey;
+          frame.classList.toggle('hidden', !matches);
         });
       }
 
